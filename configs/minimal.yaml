@@ -1,0 +1,17 @@
+# Cheapest complete study: one API model (gpt-4o-mini) + its ablations, controlled track only, 3 seeds.
+name: minimal
+seeds: [0, 1, 2]
+primary_agent: gpt-4o-mini
+budget_usd: 40
+data: {source: yfinance, n_assets: 30}
+tracks: {controlled: true, news: false}
+agents:
+  - {name: lexicon, backend: lexicon}
+  - {name: gpt-4o-mini, backend: openai_compat, model: gpt-4o-mini, api_key_env: OPENAI_API_KEY, seeds: all,
+     knowledge_cutoff: "2023-10-01", max_workers: 16, price_in: 0.15, price_out: 0.60, required: true}
+  - {name: gpt-4o-mini-robust, backend: openai_compat, model: gpt-4o-mini, role: ablation, prompt_variant: robust,
+     api_key_env: OPENAI_API_KEY, max_workers: 16, price_in: 0.15, price_out: 0.60}
+  - {name: gpt-4o-mini-logprob, backend: openai_compat, model: gpt-4o-mini, role: ablation, elicitation: logprob,
+     api_key_env: OPENAI_API_KEY, max_workers: 16, price_in: 0.15, price_out: 0.60}
+studies: {probe_n: 200, judge_dates: 20, audit_per_family: 60}
+stats: {n_boot: 2000}

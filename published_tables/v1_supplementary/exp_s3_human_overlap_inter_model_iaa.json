@@ -1,0 +1,18 @@
+{
+  "fluent": {
+    "n_overlap": 105,
+    "deepseek_rate": 0.9809523809523809,
+    "gemini_rate": 0.9238095238095239,
+    "percent_agreement": 0.9238095238095239,
+    "cohen_kappa": 0.17485265225933197,
+    "gwet_ac1": 0.916209476309227
+  },
+  "as_described": {
+    "n_overlap": 105,
+    "deepseek_rate": 0.8666666666666667,
+    "gemini_rate": 0.9047619047619048,
+    "percent_agreement": 0.8476190476190476,
+    "cohen_kappa": 0.2500000000000001,
+    "gwet_ac1": 0.8089389286932787
+  }
+}

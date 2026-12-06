@@ -1,0 +1,10 @@
+{
+  "prereg_lock_sha256": "079924f6dfd012b13b13be1c35e7a4b59e9b36f5856fd65823259be0f81e5ff5",
+  "prereg_lock_recorded_sha256": "c5d965c06c3ef2daaa97f082944c0800c125e436001a9fa4b69c89d2d1d219f2",
+  "predictions_sha256": {
+    "seed0": "a9e49791f1023674801533a943c55f780e8e39f221c00fa1e0ffcc3f3bbfa66a",
+    "seed1": "760ad2e4ab933542c0cbc7115629890ed75239d5c38e3604eb7ca7385974843b",
+    "seed2": "317d95f96a9d09a41a328ad618e96ee258c87c3dee0782ffded3d4f4e98f1ab7"
+  },
+  "historical_findings_sha256": "adbbefe3e063104e4f692dcc084b074f24f983bb94a87f2963357849f95d1952"
+}

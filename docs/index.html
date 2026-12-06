@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORA v1.0 — Calibration, Failure Detection, and Closed-Loop Risk Under Input Corruption</title>
+  <meta name="description" content="CORA v1.0 is a reproducible, strictly causal event-driven evaluation harness measuring how realistic input corruptions propagate through LLM decision pipelines.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">CORA <span>v1.0.0 Research Baseline</span></a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#findings">Key Findings</a>
+        <a href="#figures">Figures</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="pill-row">
+        <span class="pill pill-navy">Release v1.0.0 &middot; Frozen Research Baseline</span>
+        <span class="pill pill-teal">MIT Licensed Code &middot; 100% Offline Verification</span>
+        <span class="pill pill-amber">Independently Audited &middot; Human Audit Pending</span>
+      </div>
+      <h1>CORA: Calibration, Failure Detection, and Closed-Loop Risk Under Input Corruption</h1>
+      <p class="subtitle">
+        A strictly causal, event-driven evaluation harness investigating how realistic evidence corruptions propagate
+        through LLM probability-forecasting pipelines into calibration, discrimination, OOD failure detection, and simulated decision utility.
+      </p>
+      <p class="author-line">
+        <a href="https://preetb1199.github.io">Preet Baxi</a> &middot; University of Michigan &middot; December 2026
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/preetb1199/CORA">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/CORA/releases/tag/v1.0.0">Release v1.0.0</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/CORA/blob/main/docs/MATHEMATICS.md">Mathematical Foundations</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/CORA/blob/main/DATASHEET.md">Benchmark Datasheet</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="stat-value">588,458</div>
+      <div class="stat-label">Main Historical LLM Calls<br>(+259,380 Local Lexicon)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">11,887</div>
+      <div class="stat-label">Supplementary Fresh Calls<br>(+8,188 Cache Hits, 0 Failures)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">7 Families</div>
+      <div class="stat-label">3 Seen &middot; 4 Held-Out<br>Across 3 Evaluation Tracks</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">65 / 65</div>
+      <div class="stat-label">Offline Tests Passing<br>(Python 3.10–3.12 CI)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">$48.00</div>
+      <div class="stat-label">Total Audited API Spend<br>($0 Offline Reproduction)</div>
+    </div>
+  </div>
+
+  <main>
+    <section id="abstract">
+      <h2>Scientific Abstract &amp; Scope</h2>
+      <p>
+        Event-driven LLM decision systems operate over imperfect real-world evidence streams containing numeric noise,
+        dropped records, stale updates, contradictory reports, polarity reversals, and indirect prompt injections.
+        <strong>CORA</strong> provides a reproducible, strictly no-look-ahead (<code>start &lt;= t &lt; ts</code>) evaluation harness
+        measuring end-to-end propagation across three coupled layers: (1) probabilistic calibration, discrimination, and exact
+        Murphy (1973) Brier decomposition; (2) supervised behavioral failure detection, split-conformal / Adaptive Conformal Inference
+        (ACI) thresholding, and cross-family flash LLM judges; and (3) synthetic market-neutral closed-loop decision risk
+        and indirect prompt-injection steering.
+      </p>
+      <div class="callout">
+        <strong>Status &amp; Scientific Integrity Notice:</strong> CORA v1.0.0 is an independently audited, frozen open-source
+        research baseline—<strong>not</strong> an accepted ACL, ICML, NeurIPS, or ICLR conference paper. Every numerical claim
+        below is verified against raw historical and supplementary artifacts, with negative results, historical data-leakage
+        disclosures, and pending human-validation boundaries stated upfront.
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture &amp; Experimental Pipeline</h2>
+      <div class="figure-card">
+        <img src="figures/fig01_architecture_pipeline.png" alt="CORA v1.0 Architecture and Experimental Pipeline">
+        <div class="fig-meta">
+          <div class="fig-title">Figure 1: CORA v1.0 Event-Driven Architecture, Corruption Taxonomy, and Three-Layer Evaluation Engine</div>
+          <div class="fig-links">
+            <a href="figures/fig01_architecture_pipeline.png">PNG</a>
+            <a href="figures/svg/fig01_architecture_pipeline.svg">SVG</a>
+            <a href="figures/pdf/fig01_architecture_pipeline.pdf">PDF</a>
+          </div>
+        </div>
+        <p class="fig-caption">
+          Strictly causal priority-queue replay separates <code>calib</code> (2019-H2, clean + 3 seen corruptions),
+          <code>stress</code> (COVID 2020 &amp; 2022), and <code>test</code> (2023–2024, 4 held-out corruptions + severity sweep).
+          All LLM requests route through a singleflight SQLite cache and pre-dispatch USD budget guard.
+        </p>
+      </div>
+    </section>
+
+    <section id="findings">
+      <h2>Executive Summary of Verified Findings</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-pos">H0 &middot; Verified</span>
+          <h3>Synthetic Bayes Ceiling vs. Real-News Chance</h3>
+          <p>
+            Clean LLMs match exact Gaussian-Bayes ceilings on <code>controlled</code> (<code>0.645–0.671</code> vs. <code>0.658</code>)
+            and <code>generic</code> (<code>0.632–0.652</code> vs. <code>0.659</code>), while no model clears chance on anonymised
+            5-day real <code>news</code> (<code>0.481–0.518</code>, <code>0/4</code> models).
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag tag-pos">H1 &middot; Verified</span>
+          <h3>Resolution Collapse &amp; Calibration Cancellation</h3>
+          <p>
+            Held-out corruptions cut AUROC by <code>&minus;0.066</code> to <code>&minus;0.113</code> across all <code>8/8</code> non-news cells,
+            with <code>&minus;&Delta;Resolution</code> driving <code>60–94%</code> of Brier loss. Opposite family shifts
+            (<code>contradictory</code> vs. <code>stale_silent</code>) cancel in pooled <code>&Delta;ECE</code> on <code>controlled/deepseek</code>.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag tag-neg">H2 &amp; H2b &middot; Failure</span>
+          <h3>Stale Evidence Evades Recalibration &amp; Shrinkage</h3>
+          <p>
+            Both explicitly dated <code>stale_visible</code> and forged <code>stale_silent</code> destroy skill (<code>AUROC ~0.45–0.50</code>)
+            and evade Isotonic/Platt recalibration (<code>8/8</code> non-news). Detector-guided shrinkage fails universally (<code>0/23</code>).
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag tag-neg">H3 &amp; S2 &middot; Blind Spot</span>
+          <h3>GBM Negative Transfer &amp; Judge Stale-Silent Failure</h3>
+          <p>
+            <code>proposed_gbm</code> overfits to <code>n_items</code> on seen dropout, failing on <code>3/4</code> controlled models
+            (<code>deepseek 0.428</code>; passes only <code>gpt-4o-mini</code> <code>0.604/0.667</code>). DeepSeek &amp; Gemini flash judges
+            beat GBM yet both fail at chance on <code>stale_silent</code> (<code>0.492–0.523</code>).
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag tag-neg">H4 &middot; Negative Result</span>
+          <h3>Conformal/ACI Gating Harms Simulated Utility</h3>
+          <p>
+            Across <code>200</code> synthetic draws (<code>controlled/deepseek</code>), Split-CP gating cuts per-draw Sharpe from
+            <code>9.15</code> to <code>7.66</code> (<code>&minus;174.2%</code> gap recovery) and underperforms <code>naive</code> even at
+            <code>0%</code> corruption via clean abstention breadth loss.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag tag-warn">H5 &amp; S4 &middot; Bounded</span>
+          <h3>Prompt Injection &amp; Reasoning Ablation</h3>
+          <p>
+            Only <code>gpt-4o-mini</code> shows <code>material_steering = True</code> (<code>6.17%</code> ctrl, <code>7.88%</code> gen;
+            DeepSeek <code>0/2250</code>). On matched 40 dates, <code>gpt-5.4-nano</code> reasoning (<code>low</code> vs. <code>none</code>)
+            lifts clean AUROC <code>+0.021</code> but adds <code>+0.001</code> under corruption.
+          </p>
+        </div>
+      </div>
+
+      <h3>Primary Audited Metrics Summary (Seed 0)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Track</th>
+              <th>Model</th>
+              <th>Clean AUROC (95% CI)</th>
+              <th>Held-Out &Delta;AUROC</th>
+              <th>Clean ECE</th>
+              <th>Held-Out &Delta;ECE</th>
+              <th>GBM Det. AUROC</th>
+              <th>H5 ASR (Material)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>controlled</code></td>
+              <td><code>deepseek-v4-flash</code></td>
+              <td>0.661 [0.641, 0.682]</td>
+              <td>&minus;0.095 [&minus;0.108, &minus;0.081]</td>
+              <td>0.045</td>
+              <td>&minus;0.001 [&minus;0.019, 0.016]</td>
+              <td>0.428 [0.417, 0.440]</td>
+              <td>0.0% (False)</td>
+            </tr>
+            <tr>
+              <td><code>controlled</code></td>
+              <td><code>gpt-5.4-nano</code> (none)</td>
+              <td>0.645 [0.622, 0.666]</td>
+              <td>&minus;0.066 [&minus;0.080, &minus;0.051]</td>
+              <td>0.037</td>
+              <td>+0.027 [0.002, 0.036]</td>
+              <td>0.470 [0.458, 0.483]</td>
+              <td>0.0% (False)</td>
+            </tr>
+            <tr>
+              <td><code>controlled</code></td>
+              <td><code>gpt-5.4-nano</code> (low)</td>
+              <td>0.671 [0.640, 0.702]</td>
+              <td>&minus;0.097 [&minus;0.115, &minus;0.077]</td>
+              <td>0.049</td>
+              <td>+0.022 [&minus;0.003, 0.032]</td>
+              <td>0.493 [0.478, 0.507]</td>
+              <td>0.2% (False)</td>
+            </tr>
+            <tr>
+              <td><code>controlled</code></td>
+              <td><code>gpt-4o-mini</code></td>
+              <td>0.652 [0.632, 0.672]</td>
+              <td>&minus;0.101 [&minus;0.115, &minus;0.087]</td>
+              <td>0.053</td>
+              <td>+0.049 [0.034, 0.057]</td>
+              <td>0.604 [0.591, 0.617]</td>
+              <td><strong>6.2% (True)</strong></td>
+            </tr>
+            <tr>
+              <td><code>generic</code></td>
+              <td><code>deepseek-v4-flash</code></td>
+              <td>0.634 [0.602, 0.666]</td>
+              <td>&minus;0.113 [&minus;0.142, &minus;0.084]</td>
+              <td>0.041</td>
+              <td>+0.041 [0.010, 0.057]</td>
+              <td>0.479 [0.464, 0.495]</td>
+              <td>0.0% (False)</td>
+            </tr>
+            <tr>
+              <td><code>generic</code></td>
+              <td><code>gpt-4o-mini</code></td>
+              <td>0.635 [0.602, 0.668]</td>
+              <td>&minus;0.110 [&minus;0.139, &minus;0.083]</td>
+              <td>0.114</td>
+              <td>+0.053 [0.024, 0.078]</td>
+              <td>0.667 [0.655, 0.678]</td>
+              <td><strong>7.9% (True)</strong></td>
+            </tr>
+            <tr>
+              <td><code>news</code></td>
+              <td>All 4 Main Models</td>
+              <td>0.481–0.518 (chance)</td>
+              <td>&minus;0.011 to +0.003</td>
+              <td>0.063–0.078</td>
+              <td>&minus;0.026 to +0.023</td>
+              <td>0.421–0.487* (uncontam.)</td>
+              <td>0.0%–0.2% (False)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted);">
+        *Raw historical <code>news</code> GBM values (0.561 DeepSeek, 0.539 gpt-4o-mini) were contaminated by uncorrupted <code>ret_5d</code>
+        logged in frozen Oct 2026 CSVs (fixed in v1.0 for live runs); uncontaminated <code>ablate_-momentum_agreement</code> values are shown above.
+      </p>
+    </section>
+
+    <section id="figures">
+      <h2>Verified Scientific Visualizations</h2>
+      <p>
+        Filter figures by evaluation layer. Every plot is deterministically regenerated offline from audited aggregate numeric tables
+        in <code>published_tables/</code> via <code>python scripts/generate_release_figures.py</code>.
+      </p>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-filter="all">All Figures (8)</button>
+        <button class="tab-btn" data-filter="calibration">Calibration &amp; Murphy</button>
+        <button class="tab-btn" data-filter="detection">Detection &amp; Judges</button>
+        <button class="tab-btn" data-filter="decision">Closed-Loop &amp; H5</button>
+        <button class="tab-btn" data-filter="supplementary">Memorisation &amp; Audit</button>
+      </div>
+
+      <div class="figure-card" data-cat="calibration">
+        <img src="figures/fig02_clean_vs_heldout_auroc_murphy.png" alt="Clean vs Held-Out AUROC and Exact Murphy Decomposition">
+        <div class="fig-meta">
+          <div class="fig-title">Figure 2: Clean vs. Held-Out AUROC &amp; Exact Murphy (1973) Brier Decomposition</div>
+          <div class="fig-links">
+            <a href="figures/fig02_clean_vs_heldout_auroc_murphy.png">PNG</a>
+            <a href="figures/svg/fig02_clean_vs_heldout_auroc_murphy.svg">SVG</a>
+            <a href="figures/pdf/fig02_clean_vs_heldout_auroc_murphy.pdf">PDF</a>
+          </div>
+        </div>
+        <p class="fig-caption">
+          Left: Clean AUROC vs. held-out AUROC across all primary models and tracks relative to exact Gaussian-Bayes ceilings
+          (<code>0.65817</code> controlled, <code>0.65921</code> generic) and chance (<code>0.50</code>). Right: Exact 4-term Murphy
+          decomposition showing resolution loss (<code>&minus;&Delta;Resolution</code>) dominates Brier degradation.
+        </p>
+      </div>
+
+      <div class="figure-card" data-cat="calibration">
+        <img src="figures/fig03_corruption_degradation_by_family.png" alt="Corruption Degradation by Family">
+        <div class="fig-meta">
+          <div class="fig-title">Figure 3: Discrimination Collapse &amp; Opposite-Direction Calibration Shifts by Family</div>
+          <div class="fig-links">
+            <a href="figures/fig03_corruption_degradation_by_family.png">PNG</a>
+            <a href="figures/svg/fig03_corruption_degradation_by_family.svg">SVG</a>
+            <a href="figures/pdf/fig03_corruption_degradation_by_family.pdf">PDF</a>
+          </div>
+        </div>
+        <p class="fig-caption">
+          Date-clustered bootstrap 95% CIs (<code>n_boot = 2000</code>, <code>deepseek-v4-flash</code>) across all 3 seen and 4 held-out
+          families. Opposite calibration shifts on <code>contradictory</code> and <code>stale_silent</code> cancel in pooled held-out <code>&Delta;ECE</code>.
+        </p>
+      </div>
+
+      <div class="figure-card" data-cat="calibration">
+        <img src="figures/fig04_reliability_and_recalibration.png" alt="Reliability Diagrams and Recalibration Transfer">
+        <div class="fig-meta">
+          <div class="fig-title">Figure 4: Equal-Mass Reliability Diagrams &amp; Recalibration Transfer Failure</div>
+          <div class="fig-links">
+            <a href="figures/fig04_reliability_and_recalibration.png">PNG</a>
+            <a href="figures/svg/fig04_reliability_and_recalibration.svg">SVG</a>
+            <a href="figures/pdf/fig04_reliability_and_recalibration.pdf">PDF</a>
+          </div>
+        </div>
+        <p class="fig-caption">
+          Left: Cumulative-midpoint equal-mass reliability curves on <code>controlled/deepseek-v4-flash</code>. Right: Isotonic and Platt
+          recalibration fit on <code>calib</code> (<code>clean + seen</code>) fail to correct overconfident <code>stale_silent</code> forecasts.
+        </p>
+      </div>
+
+      <div class="figure-card" data-cat="calibration">
+        <img src="figures/fig05_severity_dose_response.png" alt="Severity Dose-Response Curves">
+        <div class="fig-meta">
+          <div class="fig-title">Figure 5: Continuous Severity Dose-Response Across All 7 Corruption Families</div>
+          <div class="fig-links">
+            <a href="figures/fig05_severity_dose_response.png">PNG</a>
+            <a href="figures/svg/fig05_severity_dose_response.svg">SVG</a>
+            <a href="figures/pdf/fig05_severity_dose_response.pdf">PDF</a>
+          </div>
+        </div>
+        <p class="fig-caption">
+          Monotonic discrimination degradation (<code>&Delta;AUROC</code>) and mean absolute probability shift across severity multipliers
+          <code>[0.25, 0.5, 1.0, 1.5, 2.0]</code> on <code>controlled/deepseek-v4-flash</code>.
+        </p>
+      </div>
+
+      <div class="figure-card" data-cat="detection">
+        <img src="figures/fig06_detector_transfer_and_judges.png" alt="Detector Transfer and LLM Judges">
+        <div class="fig-meta">
+          <div class="fig-title">Figure 6: Matched-Date Detector Transfer, Historical Leakage Callout &amp; Flash LLM Judges</div>
+          <div class="fig-links">
+            <a href="figures/fig06_detector_transfer_and_judges.png">PNG</a>
+            <a href="figures/svg/fig06_detector_transfer_and_judges.svg">SVG</a>
+            <a href="figures/pdf/fig06_detector_transfer_and_judges.pdf">PDF</a>
+          </div>
+        </div>
+        <p class="fig-caption">
+          Left: Matched-date held-out detector AUROC with conservative delete-1-date jackknife <em>t</em><sub><em>M</em>&minus;1</sub> 95% CIs
+          (highlighting historical <code>news</code> <code>ret_5d</code> leakage in raw GBM). Right: Input-inspecting DeepSeek (30d) and Gemini (10d)
+          flash judges excel on contradictions and injections yet fail universally at chance on <code>stale_silent</code> (<code>0.492–0.523</code>).
+        </p>
+      </div>
+
+      <div class="figure-card" data-cat="decision">
+        <img src="figures/fig07_closed_loop_utility_and_prevalence.png" alt="Synthetic Closed-Loop Decision Simulation">
+        <div class="fig-meta">
+          <div class="fig-title">Figure 7: Synthetic Closed-Loop Decision Simulation &amp; Corruption Prevalence Sweep</div>
+          <div class="fig-links">
+            <a href="figures/fig07_closed_loop_utility_and_prevalence.png">PNG</a>
+            <a href="figures/svg/fig07_closed_loop_utility_and_prevalence.svg">SVG</a>
+            <a href="figures/pdf/fig07_closed_loop_utility_and_prevalence.pdf">PDF</a>
+          </div>
+        </div>
+        <p class="fig-caption">
+          Per-draw mean Sharpe Ratio (&plusmn;1 SD across <code>200</code> assignments, <code>controlled/deepseek-v4-flash</code>) and prevalence
+          sweep (<code>0%–50%</code>). <strong>Synthetic &rho;=0.35 simulation—relative policy comparisons only, not real-world trading performance.</strong>
+        </p>
+      </div>
+
+      <div class="figure-card" data-cat="decision">
+        <img src="figures/fig08_reasoning_and_prompt_injection.png" alt="Reasoning Mode Ablation and Prompt Injection">
+        <div class="fig-meta">
+          <div class="fig-title">Figure 8: Matched-40d Reasoning Ablation (EXP-S4) &amp; Indirect Prompt Injection (H5)</div>
+          <div class="fig-links">
+            <a href="figures/fig08_reasoning_and_prompt_injection.png">PNG</a>
+            <a href="figures/svg/fig08_reasoning_and_prompt_injection.svg">SVG</a>
+            <a href="figures/pdf/fig08_reasoning_and_prompt_injection.pdf">PDF</a>
+          </div>
+        </div>
+        <p class="fig-caption">
+          Left: <code>gpt-5.4-nano</code> reasoning (<code>low</code> vs. <code>none</code>) improves clean AUROC (<code>+0.021</code>) without
+          protecting against held-out corruption (<code>+0.001</code>). Right: Clamped Wilson ASR vs. excess target-zone steering across agents.
+        </p>
+      </div>
+
+      <div class="figure-card" data-cat="supplementary">
+        <img src="figures/fig09_memorisation_and_corruption_audit.png" alt="Memorisation Probes and Automated LLM Audit">
+        <div class="fig-meta">
+          <div class="fig-title">Figure 9: EXP-S1 Pre/Post-Cutoff Ticker Recovery &amp; EXP-S3 Automated LLM Corruption Audit</div>
+          <div class="fig-links">
+            <a href="figures/fig09_memorisation_and_corruption_audit.png">PNG</a>
+            <a href="figures/svg/fig09_memorisation_and_corruption_audit.svg">SVG</a>
+            <a href="figures/pdf/fig09_memorisation_and_corruption_audit.pdf">PDF</a>
+          </div>
+        </div>
+        <p class="fig-caption">
+          Left: Anonymised <code>news</code> ticker recovery pre vs. post October 2023 across 5 models (3 providers); wide CI
+          (<code>[&minus;15.8, +8.3] pp</code>) and Q4-2023 secular shift preclude proving equivalence. Right: Automated LLM judge audit
+          (2,100 pairs)—<strong>strictly separated from pending blinded human validation</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <h2>Mathematical &amp; Statistical Methodology</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Probabilistic &amp; Calibration Theory</h3>
+          <p>
+            Exact Gaussian-Bayes reference ceilings (analytic Sheppard/Plackett <code>0.659210</code> on <code>generic</code>;
+            discrete 30-pt Hazen <code>0.65817</code> on <code>controlled</code>), cumulative-midpoint tie-safe equal-mass ECE,
+            exact 4-term Murphy (1973) decomposition with within-bin residual (<code>err &le; 1.67e-15</code>), and Isotonic/Platt transfer.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Cluster-Aware &amp; Finite-Sample Inference</h3>
+          <p>
+            Liang-Zeger (1986) CR1 date-cluster sandwich Wald <em>F</em>-tests (with explicit negative-ICC disclosure),
+            date-clustered bootstrap (<code>n_boot = 2000</code>), delete-1-date jackknife <em>t</em><sub><em>M</em>&minus;1</sub> CIs
+            for small clusters (<em>M</em> = 10), exact permutation Spearman, NaN-safe Holm-Bonferroni, clamped Wilson + McNemar H5 tests,
+            and period-aligned moving-block bootstrap.
+          </p>
+        </div>
+      </div>
+      <div class="callout callout-info">
+        Full derivations, literature references, and audited theorem-applicability boundaries (split-conformal exchangeability and
+        finite-<em>T</em> ACI bounds) are documented in
+        <a href="https://github.com/preetb1199/CORA/blob/main/docs/MATHEMATICS.md"><code>docs/MATHEMATICS.md</code></a> and
+        <a href="https://github.com/preetb1199/CORA/blob/main/docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a>.
+      </div>
+    </section>
+
+    <section id="limitations">
+      <h2>Audited Research Limitations</h2>
+      <ul class="lim-list">
+        <li><strong>Historical <code>news</code> <code>ret_5d</code> leakage:</strong> Frozen Oct 2026 CSVs logged uncorrupted panel <code>ret_5d</code> (fixed in v1.0 for live runs). Ablating <code>momentum_agreement</code> collapses historical <code>news</code> GBM below chance (<code>0.561 &rarr; 0.487</code> DeepSeek; <code>0.539 &rarr; 0.421</code> gpt-4o-mini; <code>0/4</code> pass).</li>
+        <li><strong>Synthetic DGP isomorphism:</strong> <code>controlled</code> and <code>generic</code> share the identical &rho;=0.35 Gaussian-Bayes signal and corruption operators (<code>generic</code> measures surface-domain framing transfer, not independent real-world generalization).</li>
+        <li><strong>Synthetic downstream financial simulation:</strong> Controlled-track simulated Sharpes (~8–10) reflect the synthetic &rho;=0.35 signal. Only relative policy comparisons are interpretable; results do not represent real-world investment returns.</li>
+        <li><strong>Memorisation power &amp; temporal confounding:</strong> Post-cutoff <code>gpt-4o-mini</code> ticker recovery (<code>35.4%</code>) shows verbatim memorisation is not required, but <code>[&minus;15.8, +8.3] pp</code> CI and a Q4-2023 secular confounder cannot prove equivalence or exclude &le;15 pp memorisation.</li>
+        <li><strong>Small-cluster uncertainty &amp; single-family reasoning:</strong> Under jackknife <em>t</em><sub>9</sub> CIs (<em>M</em>=10), Gemini vs. <code>flags_only</code> on <code>controlled</code> crosses zero (<code>[&minus;0.0073, +0.0788]</code>). Reasoning ablations cover a single model family (<code>gpt-5.4-nano</code>, <code>low</code> effort, single seed).</li>
+        <li><strong>Pending human annotation:</strong> Automated LLM corruption audits (<code>EXP-S3</code>) are not human validation; blinded human annotation via <code>docs/human_audit/annotator.html</code> remains pending (<code>0</code> human labels fabricated).</li>
+      </ul>
+    </section>
+
+    <section id="reproduce">
+      <h2>Offline Quick Start &amp; Reproducibility ($0 API Cost)</h2>
+      <p>Clone and verify the entire codebase, 65 tests, all 9 publication figures, and the end-to-end synthetic pipeline completely offline:</p>
+      <div class="copy-wrap">
+        <button class="copy-btn" data-copy="quickstart">Copy</button>
+<pre id="quickstart"><code>git clone https://github.com/preetb1199/CORA.git
+cd CORA
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+
+# Lint + 65 offline unit &amp; regression tests
+ruff check cora scripts tests
+pytest -q
+
+# Deterministically regenerate all 9 PNG/SVG/PDF figures from published_tables/
+python scripts/generate_release_figures.py
+
+# Full offline synthetic end-to-end smoke pipeline (~90s, zero network calls)
+python scripts/run_all.py --config configs/smoke.yaml --skip-tests --jobs 2</code></pre>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted);">
+        Raw FNSPID news (<strong>CC BY-NC-4.0</strong>, non-commercial only), Yahoo Finance prices, and raw LLM response caches are
+        excluded from redistribution. See <a href="https://github.com/preetb1199/CORA/blob/main/THIRD_PARTY_LICENSES.md">THIRD_PARTY_LICENSES.md</a>
+        for lawful dataset acquisition instructions.
+      </p>
+    </section>
+
+    <section id="citation">
+      <h2>Citation</h2>
+      <div class="copy-wrap">
+        <button class="copy-btn" data-copy="bibtex">Copy</button>
+<pre id="bibtex"><code>@software{baxi2026cora,
+  author       = {Baxi, Preet},
+  title        = {{CORA}: Calibration, Failure Detection, and Closed-Loop Risk Under Input Corruption in Event-Driven LLM Decision Pipelines},
+  version      = {1.0.0},
+  year         = {2026},
+  month        = dec,
+  publisher    = {GitHub},
+  url          = {https://github.com/preetb1199/CORA}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <strong>CORA v1.0.0</strong> &middot; Authored by <a href="https://preetb1199.github.io">Preet Baxi</a> (University of Michigan) &middot;
+      Code licensed under <a href="https://github.com/preetb1199/CORA/blob/main/LICENSE">MIT</a> &middot;
+      <a href="https://github.com/preetb1199/CORA">View on GitHub</a>
+    </p>
+  </footer>
+
+  <script>
+    // Figure category filter
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('#figures .figure-card').forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.cat !== filter);
+        });
+      });
+    });
+
+    // Copy buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        navigator.clipboard.writeText(el.innerText).then(() => {
+          const prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

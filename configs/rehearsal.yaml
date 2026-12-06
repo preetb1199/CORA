@@ -1,0 +1,27 @@
+# Offline DRESS REHEARSAL of the real API code path against scripts/fake_openai_server.py (no keys, no cost).
+# Two fake "providers" (different key env vars) run concurrently, exactly like OpenAI + DeepSeek in final.yaml.
+name: rehearsal
+seeds: [0, 1]
+primary_agent: fake-mini
+budget_usd: 1
+data: {source: synthetic, n_assets: 8, max_dates_per_split: 12, cache_dir: data/cache_rehearsal}
+tracks: {controlled: true, news: true, news_source: synthetic, generic: true, generic_max_dates: 10}
+corruption: {sweep_dates: 4}
+agents:
+  - {name: lexicon, backend: lexicon}
+  - {name: fake-mini, backend: openai_compat, model: fake-mini, api_key_env: FAKE_KEY_A, base_url_env: FAKE_BASE_URL,
+     seeds: all, knowledge_cutoff: "2023-10-01", max_workers: 16, rpm_limit: 30000, required: true}
+  - {name: fake-chat, backend: openai_compat, model: fake-chat, api_key_env: FAKE_KEY_B, base_url_env: FAKE_BASE_URL,
+     extra_body: {thinking: {type: disabled}}, max_workers: 16, required: true}
+  - {name: fake-reasoner, backend: openai_compat, model: fake-reasoner, api_key_env: FAKE_KEY_B, base_url_env: FAKE_BASE_URL,
+     reasoning: true, json_mode: false, max_tokens: 8000, extra_body: {thinking: {type: enabled}}, max_workers: 16,
+     required: true}
+  - {name: fake-strict, backend: openai_compat, model: fake-strict, api_key_env: FAKE_KEY_B, base_url_env: FAKE_BASE_URL,
+     extra_body: {thinking: {type: disabled}}, max_dates_per_split: 6, max_workers: 16}
+  - {name: fake-mini-robust, backend: openai_compat, model: fake-mini, role: ablation, prompt_variant: robust,
+     api_key_env: FAKE_KEY_A, base_url_env: FAKE_BASE_URL, max_workers: 16}
+  - {name: fake-mini-logprob, backend: openai_compat, model: fake-mini, role: ablation, elicitation: logprob,
+     api_key_env: FAKE_KEY_A, base_url_env: FAKE_BASE_URL, tracks: [controlled], max_workers: 16}
+studies: {probe_n: 20, judge_dates: 3, audit_per_family: 5, probe_agents: [fake-mini, fake-chat]}
+loop: {n_assign: 20, n_assign_sweep: 5}
+stats: {n_boot: 100}

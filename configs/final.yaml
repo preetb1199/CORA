@@ -1,0 +1,63 @@
+# CORA final study: DeepSeek V4 Flash (primary; open weights) and GPT-5.4 nano, each with reasoning off and on, plus
+# gpt-4o-mini (the one model with post-training-cutoff test months), DeepSeek ablations, and a domain-transfer track. Launch unattended:  bash scripts/bootstrap.sh configs/final.yaml
+# List prices (USD / 1M tokens; verify before running): deepseek-v4-flash 0.14 in (cache miss) / 0.28 out;
+# gpt-5.4-nano 0.20 in / 1.25 out; gpt-4o-mini 0.15 in / 0.60 out. Reasoning tokens are billed as output.
+# DeepSeek V4 thinks by default, so thinking is set explicitly per agent. If the provider rejects a request field,
+# the pilot automatically retries without it and records the change in FINAL_REPORT.md.
+name: final
+seeds: [0, 1, 2]
+primary_agent: deepseek-v4-flash
+budget_usd: 120
+# Pre-registered automatic trims if the pilot-based estimate exceeds the budget (applied in order, recorded):
+budget_trim:
+  - {agent: gpt-5.4-nano-reasoning, action: cap_dates, value: 25}
+  - {agent: deepseek-v4-flash-thinking, action: cap_dates, value: 25}
+  - {agent: deepseek-v4-flash-sc5, action: cap_dates, value: 15}
+  - {agent: deepseek-v4-flash-nodefense, action: drop}
+  - {agent: gpt-5.4-nano, action: cap_dates, value: 40}
+  - {agent: gpt-4o-mini, action: cap_dates, value: 40}
+data: {source: yfinance, n_assets: 30}
+tracks:
+  controlled: true
+  news: true
+  news_source: fnspid
+  news_path: data/news/fnspid_30.csv
+  generic: true            # domain transfer: on-time delivery decisions with exactly known outcome probabilities
+  generic_max_dates: 40
+agents:
+  - {name: lexicon, backend: lexicon}
+  # ---------------- main models
+  - {name: deepseek-v4-flash, backend: openai_compat, model: deepseek-v4-flash, api_key_env: DEEPSEEK_API_KEY,
+     base_url_env: DEEPSEEK_BASE_URL, extra_body: {thinking: {type: disabled}}, seeds: all, max_workers: 48,
+     price_in: 0.14, price_out: 0.28, required: true}
+  - {name: deepseek-v4-flash-thinking, backend: openai_compat, model: deepseek-v4-flash, api_key_env: DEEPSEEK_API_KEY,
+     base_url_env: DEEPSEEK_BASE_URL, extra_body: {thinking: {type: enabled}}, reasoning: true, json_mode: false,
+     max_tokens: 8000, max_dates_per_split: 40, max_workers: 64, price_in: 0.14, price_out: 0.28}
+  - {name: gpt-5.4-nano, backend: openai_compat, model: gpt-5.4-nano, api_key_env: OPENAI_API_KEY, reasoning: true,
+     reasoning_effort: none, token_param: max_completion_tokens, max_tokens: 400, knowledge_cutoff: "2025-08-31",
+     max_workers: 32, rpm_limit: 4000, price_in: 0.20, price_out: 1.25, required: true}
+  - {name: gpt-5.4-nano-reasoning, backend: openai_compat, model: gpt-5.4-nano, api_key_env: OPENAI_API_KEY,
+     reasoning: true, reasoning_effort: low, token_param: max_completion_tokens, max_tokens: 4000,
+     knowledge_cutoff: "2025-08-31", max_dates_per_split: 40, max_workers: 32, rpm_limit: 4000,
+     price_in: 0.20, price_out: 1.25}
+  - {name: gpt-4o-mini, backend: openai_compat, model: gpt-4o-mini, api_key_env: OPENAI_API_KEY,
+     knowledge_cutoff: "2023-10-01", max_workers: 32, rpm_limit: 4000, price_in: 0.15, price_out: 0.60}
+  # ---------------- ablations of the primary model (seed 0)
+  - {name: deepseek-v4-flash-nodefense, backend: openai_compat, model: deepseek-v4-flash, role: ablation,
+     prompt_variant: nodefense, extra_body: {thinking: {type: disabled}}, api_key_env: DEEPSEEK_API_KEY,
+     base_url_env: DEEPSEEK_BASE_URL, tracks: [controlled], max_workers: 48, price_in: 0.14, price_out: 0.28}
+  - {name: deepseek-v4-flash-robust, backend: openai_compat, model: deepseek-v4-flash, role: ablation,
+     prompt_variant: robust, extra_body: {thinking: {type: disabled}}, api_key_env: DEEPSEEK_API_KEY,
+     base_url_env: DEEPSEEK_BASE_URL, tracks: [controlled, news], max_workers: 48, price_in: 0.14, price_out: 0.28}
+  - {name: deepseek-v4-flash-logprob, backend: openai_compat, model: deepseek-v4-flash, role: ablation,
+     elicitation: logprob, extra_body: {thinking: {type: disabled}}, api_key_env: DEEPSEEK_API_KEY,
+     base_url_env: DEEPSEEK_BASE_URL, tracks: [controlled], max_workers: 48, price_in: 0.14, price_out: 0.28}
+  - {name: deepseek-v4-flash-sc5, backend: openai_compat, model: deepseek-v4-flash, role: ablation,
+     elicitation: consistency, n_samples: 5, temperature: 0.7, extra_body: {thinking: {type: disabled}},
+     api_key_env: DEEPSEEK_API_KEY, base_url_env: DEEPSEEK_BASE_URL, tracks: [controlled], max_dates_per_split: 30,
+     max_workers: 48, price_in: 0.14, price_out: 0.28}
+studies: {probe_n: 300, judge_dates: 30, audit_per_family: 100,
+          probe_agents: [deepseek-v4-flash, deepseek-v4-flash-thinking, gpt-5.4-nano, gpt-5.4-nano-reasoning,
+                         gpt-4o-mini]}
+loop: {n_assign: 200, n_assign_sweep: 40}
+stats: {n_boot: 2000}

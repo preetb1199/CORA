@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "${{ matrix.python-version }}"
+      - name: Install package and dev dependencies
+        run: pip install -e ".[dev]"
+      - name: Lint with ruff
+        run: ruff check cora scripts tests
+      - name: Run unit and regression test suite
+        run: pytest -q
+      - name: Verify offline release figure regeneration
+        run: python scripts/generate_release_figures.py
+      - name: Run offline end-to-end smoke pipeline
+        run: python scripts/run_all.py --config configs/smoke.yaml --skip-tests --jobs 2
+      - name: Run offline HTTP dress rehearsal
+        run: |
+          python scripts/fake_openai_server.py --port 8765 &
+          SERVER_PID=$!
+          sleep 1
+          FAKE_KEY_A=ci-a FAKE_KEY_B=ci-b FAKE_BASE_URL=http://127.0.0.1:8765/v1 \
+            python scripts/run_all.py --config configs/rehearsal.yaml --skip-tests --jobs 2
+          kill $SERVER_PID || true

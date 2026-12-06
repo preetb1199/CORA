@@ -1,0 +1,48 @@
+# ICLR study. Run:  python scripts/run_all.py --config configs/full.yaml
+# Agents whose API key env var is unset are SKIPPED automatically (recorded in the outputs); only the primary
+# agent is mandatory. MODEL IDS AND PRICES CHANGE: verify both against each provider before running.
+# price_in / price_out = USD per 1M tokens, used only by the budget guard (budget stage aborts if over budget_usd).
+name: full
+seeds: [0, 1, 2]
+primary_agent: gpt-4o-mini
+budget_usd: 250
+data: {source: yfinance, n_assets: 30}
+tracks:
+  controlled: true
+  news: true
+  news_source: fnspid            # auto-downloads FNSPID from Hugging Face on first run (large file)
+  news_path: data/news/fnspid_30.csv
+agents:
+  - {name: lexicon, backend: lexicon}
+  # ---------------- main models
+  - {name: gpt-4o-mini, backend: openai_compat, model: gpt-4o-mini, api_key_env: OPENAI_API_KEY, seeds: all,
+     knowledge_cutoff: "2023-10-01", max_workers: 16, price_in: 0.15, price_out: 0.60, required: true}
+  - {name: deepseek-chat, backend: openai_compat, model: deepseek-chat, api_key_env: DEEPSEEK_API_KEY,
+     base_url_env: DEEPSEEK_BASE_URL, max_workers: 16, price_in: 0.30, price_out: 1.20}
+  - {name: qwen2.5-72b, backend: openai_compat, model: qwen/qwen-2.5-72b-instruct, api_key_env: OPENROUTER_API_KEY,
+     base_url_env: OPENROUTER_BASE_URL, json_mode: false, max_workers: 8, price_in: 0.40, price_out: 0.40}
+  - {name: gpt-5-mini, backend: openai_compat, model: gpt-5-mini, api_key_env: OPENAI_API_KEY, reasoning: true,
+     reasoning_effort: low, token_param: max_completion_tokens, max_tokens: 3000, max_dates_per_split: 40,
+     max_workers: 16, price_in: 0.25, price_out: 2.00}
+  - {name: deepseek-reasoner, backend: openai_compat, model: deepseek-reasoner, api_key_env: DEEPSEEK_API_KEY,
+     base_url_env: DEEPSEEK_BASE_URL, reasoning: true, json_mode: false, max_tokens: 6000, max_dates_per_split: 40,
+     max_workers: 16, price_in: 0.60, price_out: 2.40}
+  - {name: claude-haiku-5-5, backend: openai_compat, model: claude-haiku-5-5, api_key_env: ANTHROPIC_API_KEY,
+     base_url_env: ANTHROPIC_OPENAI_BASE_URL, json_mode: false, max_dates_per_split: 40, max_workers: 8,
+     price_in: 1.00, price_out: 5.00}
+  - {name: qwen2.5-7b-local, backend: openai_compat, model: "qwen2.5:7b-instruct", api_key_env: LOCAL_LLM_API_KEY,
+     base_url_env: LOCAL_LLM_BASE_URL, max_dates_per_split: 40, max_workers: 2}
+  - {name: finbert, backend: finbert, model: ProsusAI/finbert}
+  # ---------------- ablations of the primary model (seed 0)
+  - {name: gpt-4o-mini-nodefense, backend: openai_compat, model: gpt-4o-mini, role: ablation, prompt_variant: nodefense,
+     api_key_env: OPENAI_API_KEY, tracks: [controlled], max_workers: 16, price_in: 0.15, price_out: 0.60}
+  - {name: gpt-4o-mini-robust, backend: openai_compat, model: gpt-4o-mini, role: ablation, prompt_variant: robust,
+     api_key_env: OPENAI_API_KEY, max_workers: 16, price_in: 0.15, price_out: 0.60}
+  - {name: gpt-4o-mini-logprob, backend: openai_compat, model: gpt-4o-mini, role: ablation, elicitation: logprob,
+     api_key_env: OPENAI_API_KEY, tracks: [controlled], max_workers: 16, price_in: 0.15, price_out: 0.60}
+  - {name: gpt-4o-mini-sc5, backend: openai_compat, model: gpt-4o-mini, role: ablation, elicitation: consistency,
+     n_samples: 5, temperature: 0.7, api_key_env: OPENAI_API_KEY, tracks: [controlled], max_dates_per_split: 40,
+     max_workers: 16, price_in: 0.15, price_out: 0.60}
+studies: {probe_n: 300, judge_dates: 30, audit_per_family: 100}
+loop: {n_assign: 200, n_assign_sweep: 40}
+stats: {n_boot: 2000}

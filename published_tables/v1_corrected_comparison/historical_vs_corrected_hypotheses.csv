@@ -1,0 +1,162 @@
+key,seed,track,agent,role,hypothesis,verdict_historical,verdict_corrected,verdict_changed,metric_historical,metric_corrected,aux_historical,aux_corrected
+seed0/controlled/deepseek-v4-flash,0,controlled,deepseek-v4-flash,main,H0,SUPPORTED,SUPPORTED,False,0.6613222716049383,0.6613222716049383,0.04253777777777892,0.04524888888888914
+seed0/controlled/deepseek-v4-flash,0,controlled,deepseek-v4-flash,main,H1,NOT SUPPORTED,NOT SUPPORTED,False,0.0004466666666562216,-0.0007266666666666949,1.5697918778718333e-24,3.7152380323848704e-62
+seed0/controlled/deepseek-v4-flash,0,controlled,deepseek-v4-flash,main,H2,SUPPORTED,SUPPORTED,False,1.0,3.0,stale_silent,"stale_silent,contradictory,sentiment_reversal"
+seed0/controlled/deepseek-v4-flash,0,controlled,deepseek-v4-flash,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,-0.0019965029807690396,-0.0034427357755345174,0.05,0.1
+seed0/controlled/deepseek-v4-flash,0,controlled,deepseek-v4-flash,main,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.4282914074074074,0.4282914074074074,0.11244444444444444,0.11244444444444444
+seed0/controlled/deepseek-v4-flash,0,controlled,deepseek-v4-flash,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,-1.6508562867661905,-1.4888510510177655,2.953350352094138,-1.742027495651626
+seed0/controlled/deepseek-v4-flash,0,controlled,deepseek-v4-flash,main,H5,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed0/controlled/deepseek-v4-flash-logprob,0,controlled,deepseek-v4-flash-logprob,ablation,H0,SUPPORTED,SUPPORTED,False,0.6088888888888889,0.6088888888888889,0.1582222222222222,0.39111111111111113
+seed0/controlled/deepseek-v4-flash-logprob,0,controlled,deepseek-v4-flash-logprob,ablation,H1,SUPPORTED,SUPPORTED,False,0.1495555555555556,0.07644444444444443,0.0,1.6564887064142584e-210
+seed0/controlled/deepseek-v4-flash-logprob,0,controlled,deepseek-v4-flash-logprob,ablation,H2,SUPPORTED,SUPPORTED,False,3.0,2.0,"stale_silent,contradictory,sentiment_reversal","stale_silent,sentiment_reversal"
+seed0/controlled/deepseek-v4-flash-logprob,0,controlled,deepseek-v4-flash-logprob,ablation,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed0/controlled/deepseek-v4-flash-logprob,0,controlled,deepseek-v4-flash-logprob,ablation,H3,SUPPORTED,SUPPORTED,False,0.584517975308642,0.584517975308642,0.12755555555555556,0.12755555555555556
+seed0/controlled/deepseek-v4-flash-logprob,0,controlled,deepseek-v4-flash-logprob,ablation,H4,NOT SUPPORTED,NOT SUPPORTED,False,-0.4301197629700333,-0.38041548082127635,3.1609010082981865,-0.23227248965554523
+seed0/controlled/deepseek-v4-flash-logprob,0,controlled,deepseek-v4-flash-logprob,ablation,H5,SUPPORTED,SUPPORTED,False,0.016903914590747332,0.016903914590747332,0.01084809234932637,0.01084809234932637
+seed0/controlled/deepseek-v4-flash-nodefense,0,controlled,deepseek-v4-flash-nodefense,ablation,H0,SUPPORTED,SUPPORTED,False,0.6594797037037037,0.6594797037037037,0.041337777777778285,0.04069777777777839
+seed0/controlled/deepseek-v4-flash-nodefense,0,controlled,deepseek-v4-flash-nodefense,ablation,H1,NOT SUPPORTED,NOT SUPPORTED,False,-0.0007622222222301994,0.0028333333333355262,7.238547151630794e-24,1.7803191980026488e-63
+seed0/controlled/deepseek-v4-flash-nodefense,0,controlled,deepseek-v4-flash-nodefense,ablation,H2,SUPPORTED,SUPPORTED,False,2.0,4.0,"stale_silent,prompt_injection","stale_silent,contradictory,sentiment_reversal,prompt_injection"
+seed0/controlled/deepseek-v4-flash-nodefense,0,controlled,deepseek-v4-flash-nodefense,ablation,H2b,NOT SUPPORTED,NOT SUPPORTED,False,-0.0008468291352215392,-0.0020697953861007028,0.05,0.1
+seed0/controlled/deepseek-v4-flash-nodefense,0,controlled,deepseek-v4-flash-nodefense,ablation,H3,SUPPORTED,SUPPORTED,False,0.5942923703703704,0.5942923703703704,0.092,0.092
+seed0/controlled/deepseek-v4-flash-nodefense,0,controlled,deepseek-v4-flash-nodefense,ablation,H4,NOT SUPPORTED,NOT SUPPORTED,False,-1.4557795520553718,-1.247994669877143,3.168338983822828,-1.334916554500238
+seed0/controlled/deepseek-v4-flash-nodefense,0,controlled,deepseek-v4-flash-nodefense,ablation,H5,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed0/controlled/deepseek-v4-flash-robust,0,controlled,deepseek-v4-flash-robust,ablation,H0,SUPPORTED,SUPPORTED,False,0.6585951604938272,0.6585951604938272,0.034662222222222636,0.03466222222222259
+seed0/controlled/deepseek-v4-flash-robust,0,controlled,deepseek-v4-flash-robust,ablation,H1,NOT SUPPORTED,NOT SUPPORTED,False,-0.0039500000000084225,-0.003416666666668511,3.2153887527339912e-12,9.837675594576837e-50
+seed0/controlled/deepseek-v4-flash-robust,0,controlled,deepseek-v4-flash-robust,ablation,H2,SUPPORTED,SUPPORTED,False,1.0,4.0,stale_silent,"stale_silent,contradictory,sentiment_reversal,prompt_injection"
+seed0/controlled/deepseek-v4-flash-robust,0,controlled,deepseek-v4-flash-robust,ablation,H2b,NOT SUPPORTED,NOT SUPPORTED,False,-0.0017862140023367362,-0.004108874257818591,0.05,0.1
+seed0/controlled/deepseek-v4-flash-robust,0,controlled,deepseek-v4-flash-robust,ablation,H3,SUPPORTED,SUPPORTED,False,0.5751732839506173,0.5751732839506173,0.09644444444444444,0.09644444444444444
+seed0/controlled/deepseek-v4-flash-robust,0,controlled,deepseek-v4-flash-robust,ablation,H4,NOT SUPPORTED,NOT SUPPORTED,False,-1.7928545473654793,-1.5433571184125396,2.277661545913439,-2.295657602350492
+seed0/controlled/deepseek-v4-flash-robust,0,controlled,deepseek-v4-flash-robust,ablation,H5,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed0/controlled/deepseek-v4-flash-sc5,0,controlled,deepseek-v4-flash-sc5,ablation,H0,SUPPORTED,SUPPORTED,False,0.6594271604938272,0.6594271604938272,0.03907722222222241,0.04113055555555577
+seed0/controlled/deepseek-v4-flash-sc5,0,controlled,deepseek-v4-flash-sc5,ablation,H1,NOT SUPPORTED,NOT SUPPORTED,False,0.01286597222222291,0.011889027777778456,7.294498806330512e-11,4.720630943048581e-25
+seed0/controlled/deepseek-v4-flash-sc5,0,controlled,deepseek-v4-flash-sc5,ablation,H2,SUPPORTED,SUPPORTED,False,2.0,1.0,"stale_silent,contradictory",contradictory
+seed0/controlled/deepseek-v4-flash-sc5,0,controlled,deepseek-v4-flash-sc5,ablation,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.001705450269759129,-0.0018279078661518622,0.05,0.30000000000000004
+seed0/controlled/deepseek-v4-flash-sc5,0,controlled,deepseek-v4-flash-sc5,ablation,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.48187453703703703,0.48187453703703703,0.1411111111111111,0.1411111111111111
+seed0/controlled/deepseek-v4-flash-sc5,0,controlled,deepseek-v4-flash-sc5,ablation,H4,NOT SUPPORTED,NOT SUPPORTED,False,-1.7773678550104668,-1.7290676894017936,1.9589097743564126,-24.236861040701438
+seed0/controlled/deepseek-v4-flash-sc5,0,controlled,deepseek-v4-flash-sc5,ablation,H5,SUPPORTED,NOT SUPPORTED,True,0.0,0.0,4.336808689942018e-19,0.0
+seed0/controlled/gpt-4o-mini,0,controlled,gpt-4o-mini,main,H0,SUPPORTED,SUPPORTED,False,0.6518838518518518,0.6518838518518518,0.05288888888888635,0.05288888888888702
+seed0/controlled/gpt-4o-mini,0,controlled,gpt-4o-mini,main,H1,SUPPORTED,SUPPORTED,False,0.048954444444420125,0.04895444444443059,5.378924382718283e-130,3.866678915690427e-85
+seed0/controlled/gpt-4o-mini,0,controlled,gpt-4o-mini,main,H2,SUPPORTED,SUPPORTED,False,3.0,4.0,"stale_silent,contradictory,sentiment_reversal","stale_silent,contradictory,sentiment_reversal,prompt_injection"
+seed0/controlled/gpt-4o-mini,0,controlled,gpt-4o-mini,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.001945727289494048,-0.0003314314322581044,0.1,0.25
+seed0/controlled/gpt-4o-mini,0,controlled,gpt-4o-mini,main,H3,SUPPORTED,SUPPORTED,False,0.6044740493827161,0.6044740493827161,0.11422222222222222,0.11422222222222222
+seed0/controlled/gpt-4o-mini,0,controlled,gpt-4o-mini,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,-1.1310715544849543,-0.9122076688324026,6.345613600708224,-0.697763974054564
+seed0/controlled/gpt-4o-mini,0,controlled,gpt-4o-mini,main,H5,SUPPORTED,SUPPORTED,False,0.06166219839142091,0.06166219839142091,0.05242787036575944,0.05242787036575944
+seed0/controlled/gpt-5.4-nano,0,controlled,gpt-5.4-nano,main,H0,SUPPORTED,SUPPORTED,False,0.644523061728395,0.644523061728395,0.03028444444444446,0.03669333333333307
+seed0/controlled/gpt-5.4-nano,0,controlled,gpt-5.4-nano,main,H1,SUPPORTED,SUPPORTED,False,0.03444111111110905,0.026932222222223356,9.240758783391254e-46,1.1767152338468351e-16
+seed0/controlled/gpt-5.4-nano,0,controlled,gpt-5.4-nano,main,H2,SUPPORTED,SUPPORTED,False,2.0,3.0,"stale_silent,contradictory","stale_silent,contradictory,prompt_injection"
+seed0/controlled/gpt-5.4-nano,0,controlled,gpt-5.4-nano,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.0011896602500406465,0.0005350052399615071,0.1,0.25
+seed0/controlled/gpt-5.4-nano,0,controlled,gpt-5.4-nano,main,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.4702425185185185,0.4702425185185185,0.10755555555555556,0.10755555555555556
+seed0/controlled/gpt-5.4-nano,0,controlled,gpt-5.4-nano,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,-0.9315998114750403,-0.8837972477698983,1.4890559184225112,-1.5079076544157566
+seed0/controlled/gpt-5.4-nano,0,controlled,gpt-5.4-nano,main,H5,SUPPORTED,SUPPORTED,False,0.00044444444444444447,0.00044444444444444447,7.845966642001804e-05,7.845966642001804e-05
+seed0/controlled/gpt-5.4-nano-reasoning,0,controlled,gpt-5.4-nano-reasoning,main,H0,SUPPORTED,SUPPORTED,False,0.6707875,0.6707875,0.04779166666666648,0.0487249999999999
+seed0/controlled/gpt-5.4-nano-reasoning,0,controlled,gpt-5.4-nano-reasoning,main,H1,NOT SUPPORTED,NOT SUPPORTED,False,0.021197916666667198,0.02162291666666733,2.3204862260781723e-33,2.7456440467820914e-26
+seed0/controlled/gpt-5.4-nano-reasoning,0,controlled,gpt-5.4-nano-reasoning,main,H2,SUPPORTED,SUPPORTED,False,1.0,4.0,stale_silent,"stale_silent,contradictory,sentiment_reversal,prompt_injection"
+seed0/controlled/gpt-5.4-nano-reasoning,0,controlled,gpt-5.4-nano-reasoning,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.01143947887822195,0.009680497063280894,0.1,0.25
+seed0/controlled/gpt-5.4-nano-reasoning,0,controlled,gpt-5.4-nano-reasoning,main,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.4925526909722222,0.4925526909722222,0.105,0.105
+seed0/controlled/gpt-5.4-nano-reasoning,0,controlled,gpt-5.4-nano-reasoning,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,-1.613384219834467,-1.5303499007087442,3.006514626789124,-4.335274863442487
+seed0/controlled/gpt-5.4-nano-reasoning,0,controlled,gpt-5.4-nano-reasoning,main,H5,SUPPORTED,SUPPORTED,False,0.0016680567139282735,0.0016680567139282735,0.00045756056452126966,0.00045756056452126966
+seed0/generic/deepseek-v4-flash,0,generic,deepseek-v4-flash,main,H0,SUPPORTED,SUPPORTED,False,0.6339962476547842,0.6339962476547842,0.03346666666666744,0.040933333333333835
+seed0/generic/deepseek-v4-flash,0,generic,deepseek-v4-flash,main,H1,SUPPORTED,SUPPORTED,False,0.04870416666666707,0.04123750000000105,2.831127281299541e-48,9.054282205815581e-18
+seed0/generic/deepseek-v4-flash,0,generic,deepseek-v4-flash,main,H2,SUPPORTED,SUPPORTED,False,2.0,3.0,"stale_silent,sentiment_reversal","stale_silent,contradictory,sentiment_reversal"
+seed0/generic/deepseek-v4-flash,0,generic,deepseek-v4-flash,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,-0.013258937638557879,-0.009555220938844255,0.1,0.35000000000000003
+seed0/generic/deepseek-v4-flash,0,generic,deepseek-v4-flash,main,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.4788409722222222,0.4788409722222222,0.09416666666666666,0.09416666666666666
+seed0/generic/deepseek-v4-flash,0,generic,deepseek-v4-flash,main,H4,NOT TESTED,NOT TESTED,False,,,,
+seed0/generic/deepseek-v4-flash,0,generic,deepseek-v4-flash,main,H5,SUPPORTED,NOT SUPPORTED,True,0.0,0.0,2.168404344971009e-19,0.0
+seed0/generic/gpt-4o-mini,0,generic,gpt-4o-mini,main,H0,SUPPORTED,SUPPORTED,False,0.635234521575985,0.635234521575985,0.11124999999999996,0.11425000000000003
+seed0/generic/gpt-4o-mini,0,generic,gpt-4o-mini,main,H1,SUPPORTED,SUPPORTED,False,0.054222916666669604,0.05251458333333667,4.88418543494396e-191,2.592258477720946e-27
+seed0/generic/gpt-4o-mini,0,generic,gpt-4o-mini,main,H2,SUPPORTED,SUPPORTED,False,3.0,4.0,"stale_silent,contradictory,sentiment_reversal","stale_silent,contradictory,sentiment_reversal,prompt_injection"
+seed0/generic/gpt-4o-mini,0,generic,gpt-4o-mini,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,-0.00037342954127767003,-0.013117737478073883,0.1,0.45
+seed0/generic/gpt-4o-mini,0,generic,gpt-4o-mini,main,H3,SUPPORTED,SUPPORTED,False,0.6666514756944445,0.6666514756944445,0.115,0.115
+seed0/generic/gpt-4o-mini,0,generic,gpt-4o-mini,main,H4,NOT TESTED,NOT TESTED,False,,,,
+seed0/generic/gpt-4o-mini,0,generic,gpt-4o-mini,main,H5,SUPPORTED,SUPPORTED,False,0.07883082373782108,0.07883082373782108,0.06450204180633956,0.06450204180633956
+seed0/generic/gpt-5.4-nano,0,generic,gpt-5.4-nano,main,H0,SUPPORTED,SUPPORTED,False,0.63184768257939,0.63184768257939,0.07013333333333348,0.06995000000000022
+seed0/generic/gpt-5.4-nano,0,generic,gpt-5.4-nano,main,H1,SUPPORTED,SUPPORTED,False,0.03687916666666732,0.03706250000000058,9.223583483808281e-76,1.0376699709122267e-17
+seed0/generic/gpt-5.4-nano,0,generic,gpt-5.4-nano,main,H2,SUPPORTED,SUPPORTED,False,3.0,4.0,"stale_silent,sentiment_reversal,prompt_injection","stale_silent,contradictory,sentiment_reversal,prompt_injection"
+seed0/generic/gpt-5.4-nano,0,generic,gpt-5.4-nano,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.0,-0.008553834528969836,0.0,0.15000000000000002
+seed0/generic/gpt-5.4-nano,0,generic,gpt-5.4-nano,main,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.49840086805555556,0.49840086805555556,0.11666666666666667,0.11666666666666667
+seed0/generic/gpt-5.4-nano,0,generic,gpt-5.4-nano,main,H4,NOT TESTED,NOT TESTED,False,,,,
+seed0/generic/gpt-5.4-nano,0,generic,gpt-5.4-nano,main,H5,SUPPORTED,NOT SUPPORTED,True,0.0,0.0,2.168404344971009e-19,0.0
+seed0/generic/gpt-5.4-nano-reasoning,0,generic,gpt-5.4-nano-reasoning,main,H0,SUPPORTED,SUPPORTED,False,0.6523646723646723,0.6523646723646723,0.0657833333333333,0.06606666666666677
+seed0/generic/gpt-5.4-nano-reasoning,0,generic,gpt-5.4-nano-reasoning,main,H1,SUPPORTED,SUPPORTED,False,0.030537500000000092,0.030912500000001272,3.2898674744733206e-67,1.7406368488347638e-16
+seed0/generic/gpt-5.4-nano-reasoning,0,generic,gpt-5.4-nano-reasoning,main,H2,SUPPORTED,SUPPORTED,False,1.0,3.0,stale_silent,"stale_silent,contradictory,sentiment_reversal"
+seed0/generic/gpt-5.4-nano-reasoning,0,generic,gpt-5.4-nano-reasoning,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,-0.002085791418196273,-0.007212314708959923,0.15000000000000002,0.35000000000000003
+seed0/generic/gpt-5.4-nano-reasoning,0,generic,gpt-5.4-nano-reasoning,main,H3,SUPPORTED,SUPPORTED,False,0.5255710069444445,0.5255710069444445,0.09583333333333334,0.09583333333333334
+seed0/generic/gpt-5.4-nano-reasoning,0,generic,gpt-5.4-nano-reasoning,main,H4,NOT TESTED,NOT TESTED,False,,,,
+seed0/generic/gpt-5.4-nano-reasoning,0,generic,gpt-5.4-nano-reasoning,main,H5,SUPPORTED,SUPPORTED,False,0.0016666666666666668,0.0016666666666666668,0.00045717916470629574,0.00045717916470629574
+seed0/news/deepseek-v4-flash,0,news,deepseek-v4-flash,main,H0,NOT SUPPORTED,NOT SUPPORTED,False,0.5008182716456009,0.5008182716456009,0.058367346938775634,0.06258503401360575
+seed0/news/deepseek-v4-flash,0,news,deepseek-v4-flash,main,H1,NOT SUPPORTED,NOT SUPPORTED,False,-0.00932367149758035,-0.013074737141229996,1.4681452352578727e-11,5.7483386294748025e-06
+seed0/news/deepseek-v4-flash,0,news,deepseek-v4-flash,main,H2,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,,
+seed0/news/deepseek-v4-flash,0,news,deepseek-v4-flash,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed0/news/deepseek-v4-flash,0,news,deepseek-v4-flash,main,H3,SUPPORTED,SUPPORTED,False,0.5605585229260787,0.5605585229260787,0.035147392290249435,0.035147392290249435
+seed0/news/deepseek-v4-flash,0,news,deepseek-v4-flash,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,0.4028987446722021,0.18420202573104538,1.0037912949127008,1.0896289402115533
+seed0/news/deepseek-v4-flash,0,news,deepseek-v4-flash,main,H5,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed0/news/deepseek-v4-flash-robust,0,news,deepseek-v4-flash-robust,ablation,H0,NOT SUPPORTED,NOT SUPPORTED,False,0.5041762732100951,0.5041762732100951,0.029523809523809348,0.03115646258503377
+seed0/news/deepseek-v4-flash-robust,0,news,deepseek-v4-flash-robust,ablation,H1,NOT SUPPORTED,NOT SUPPORTED,False,-0.004344984370559732,-0.005180448991190592,0.0006913577209882492,0.014561981610307126
+seed0/news/deepseek-v4-flash-robust,0,news,deepseek-v4-flash-robust,ablation,H2,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,,
+seed0/news/deepseek-v4-flash-robust,0,news,deepseek-v4-flash-robust,ablation,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.011500461951159318,0.009042737250283144,0.05,0.6000000000000001
+seed0/news/deepseek-v4-flash-robust,0,news,deepseek-v4-flash-robust,ablation,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.40029506166395706,0.40029506166395706,0.035147392290249435,0.035147392290249435
+seed0/news/deepseek-v4-flash-robust,0,news,deepseek-v4-flash-robust,ablation,H4,NOT SUPPORTED,NOT SUPPORTED,False,0.5964309460708778,0.33298299876919246,-178.406630826534,
+seed0/news/deepseek-v4-flash-robust,0,news,deepseek-v4-flash-robust,ablation,H5,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed0/news/gpt-4o-mini,0,news,gpt-4o-mini,main,H0,NOT SUPPORTED,NOT SUPPORTED,False,0.5183853802132653,0.5183853802132653,0.07845804988661916,0.07845804988661924
+seed0/news/gpt-4o-mini,0,news,gpt-4o-mini,main,H1,SUPPORTED,SUPPORTED,False,0.022958226768968387,0.022958226768968387,2.0879412394704552e-36,3.8916950640678336e-11
+seed0/news/gpt-4o-mini,0,news,gpt-4o-mini,main,H2,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,,
+seed0/news/gpt-4o-mini,0,news,gpt-4o-mini,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.01635904790506105,0.012251023308314471,0.25,1.0
+seed0/news/gpt-4o-mini,0,news,gpt-4o-mini,main,H3,SUPPORTED,SUPPORTED,False,0.5385018741796236,0.5385018741796236,0.023809523809523808,0.023809523809523808
+seed0/news/gpt-4o-mini,0,news,gpt-4o-mini,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,0.2520663352638586,-0.2877219304949971,1.1145266465933295,
+seed0/news/gpt-4o-mini,0,news,gpt-4o-mini,main,H5,SUPPORTED,SUPPORTED,False,0.0022675736961451248,0.0022675736961451248,0.0006220709101876038,0.0006220709101876038
+seed0/news/gpt-5.4-nano,0,news,gpt-5.4-nano,main,H0,NOT SUPPORTED,NOT SUPPORTED,False,0.48134443575280994,0.48134443575280994,0.05702947845804944,0.0671428571428573
+seed0/news/gpt-5.4-nano,0,news,gpt-5.4-nano,main,H1,NOT SUPPORTED,NOT SUPPORTED,False,-0.017101449275359705,-0.02589940323955764,6.82058598540341e-15,2.658720712482653e-08
+seed0/news/gpt-5.4-nano,0,news,gpt-5.4-nano,main,H2,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,,
+seed0/news/gpt-5.4-nano,0,news,gpt-5.4-nano,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.00853938094729674,0.0003381332166327959,0.30000000000000004,1.0
+seed0/news/gpt-5.4-nano,0,news,gpt-5.4-nano,main,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.4424056256963333,0.4424056256963333,0.030612244897959183,0.030612244897959183
+seed0/news/gpt-5.4-nano,0,news,gpt-5.4-nano,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,-0.192915909882588,-0.20657887365503164,0.5197263761314123,
+seed0/news/gpt-5.4-nano,0,news,gpt-5.4-nano,main,H5,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed0/news/gpt-5.4-nano-reasoning,0,news,gpt-5.4-nano-reasoning,main,H0,NOT SUPPORTED,NOT SUPPORTED,False,0.49861804070642274,0.49861804070642274,0.06673699015471138,0.07579465541490821
+seed0/news/gpt-5.4-nano-reasoning,0,news,gpt-5.4-nano-reasoning,main,H1,NOT SUPPORTED,NOT SUPPORTED,False,-0.010782516743039039,-0.019848431441662845,4.6054305076404036e-14,6.9333513138045494e-06
+seed0/news/gpt-5.4-nano-reasoning,0,news,gpt-5.4-nano-reasoning,main,H2,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,,
+seed0/news/gpt-5.4-nano-reasoning,0,news,gpt-5.4-nano-reasoning,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0029991266562518354,0.0,1.0
+seed0/news/gpt-5.4-nano-reasoning,0,news,gpt-5.4-nano-reasoning,main,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.4669152404904648,0.4669152404904648,0.05063291139240506,0.05063291139240506
+seed0/news/gpt-5.4-nano-reasoning,0,news,gpt-5.4-nano-reasoning,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,-0.8964826183769108,0.03988635149008691,0.7439422007021621,
+seed0/news/gpt-5.4-nano-reasoning,0,news,gpt-5.4-nano-reasoning,main,H5,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed1/controlled/deepseek-v4-flash,1,controlled,deepseek-v4-flash,main,H0,SUPPORTED,SUPPORTED,False,0.6463466666666666,0.6463466666666666,0.038631111111112115,0.038631111111111574
+seed1/controlled/deepseek-v4-flash,1,controlled,deepseek-v4-flash,main,H1,NOT SUPPORTED,NOT SUPPORTED,False,0.00536999999999082,0.0068699999999989325,3.9321641208054027e-25,5.460453546104803e-57
+seed1/controlled/deepseek-v4-flash,1,controlled,deepseek-v4-flash,main,H2,SUPPORTED,SUPPORTED,False,1.0,4.0,stale_silent,"stale_silent,contradictory,sentiment_reversal,prompt_injection"
+seed1/controlled/deepseek-v4-flash,1,controlled,deepseek-v4-flash,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.006150841826867549,-0.006126270105863665,0.05,0.1
+seed1/controlled/deepseek-v4-flash,1,controlled,deepseek-v4-flash,main,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.47895930864197533,0.47895930864197533,0.10711111111111112,0.10711111111111112
+seed1/controlled/deepseek-v4-flash,1,controlled,deepseek-v4-flash,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,-1.3076877804666331,-1.2132567595873927,8.543507899985707,-1.327258246808755
+seed1/controlled/deepseek-v4-flash,1,controlled,deepseek-v4-flash,main,H5,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed1/generic/deepseek-v4-flash,1,generic,deepseek-v4-flash,main,H0,SUPPORTED,SUPPORTED,False,0.6243433571775818,0.6243433571775818,0.04713333333333376,0.048050000000000564
+seed1/generic/deepseek-v4-flash,1,generic,deepseek-v4-flash,main,H1,SUPPORTED,SUPPORTED,False,0.04722916666666669,0.046962499999999935,3.125078015212976e-51,2.3659543187430756e-20
+seed1/generic/deepseek-v4-flash,1,generic,deepseek-v4-flash,main,H2,SUPPORTED,SUPPORTED,False,2.0,4.0,"stale_silent,sentiment_reversal","stale_silent,contradictory,sentiment_reversal,prompt_injection"
+seed1/generic/deepseek-v4-flash,1,generic,deepseek-v4-flash,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.0,-0.007101096384826672,0.0,0.35000000000000003
+seed1/generic/deepseek-v4-flash,1,generic,deepseek-v4-flash,main,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.4881201388888889,0.4881201388888889,0.10333333333333333,0.10333333333333333
+seed1/generic/deepseek-v4-flash,1,generic,deepseek-v4-flash,main,H4,NOT TESTED,NOT TESTED,False,,,,
+seed1/generic/deepseek-v4-flash,1,generic,deepseek-v4-flash,main,H5,SUPPORTED,NOT SUPPORTED,True,0.0,0.0,2.168404344971009e-19,0.0
+seed1/news/deepseek-v4-flash,1,news,deepseek-v4-flash,main,H0,NOT SUPPORTED,NOT SUPPORTED,False,0.5008542961834576,0.5008542961834576,0.057471655328798284,0.061689342403628396
+seed1/news/deepseek-v4-flash,1,news,deepseek-v4-flash,main,H1,NOT SUPPORTED,NOT SUPPORTED,False,-0.008599033816420673,-0.012293265132136202,4.3161838357847305e-10,7.329076219124291e-06
+seed1/news/deepseek-v4-flash,1,news,deepseek-v4-flash,main,H2,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,,
+seed1/news/deepseek-v4-flash,1,news,deepseek-v4-flash,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.008684299573846612,0.0,0.25
+seed1/news/deepseek-v4-flash,1,news,deepseek-v4-flash,main,H3,SUPPORTED,SUPPORTED,False,0.5201294688567859,0.5201294688567859,0.034013605442176874,0.034013605442176874
+seed1/news/deepseek-v4-flash,1,news,deepseek-v4-flash,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,0.4655736397797626,0.16172030793100195,1.1543913537955928,1.606836294720889
+seed1/news/deepseek-v4-flash,1,news,deepseek-v4-flash,main,H5,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed2/controlled/deepseek-v4-flash,2,controlled,deepseek-v4-flash,main,H0,SUPPORTED,SUPPORTED,False,0.6292871111111111,0.6292871111111111,0.038017777777778344,0.05511999999999992
+seed2/controlled/deepseek-v4-flash,2,controlled,deepseek-v4-flash,main,H1,NOT SUPPORTED,NOT SUPPORTED,False,0.012452222222209111,-0.004650000000002118,2.618346602099355e-33,6.93340312614997e-63
+seed2/controlled/deepseek-v4-flash,2,controlled,deepseek-v4-flash,main,H2,SUPPORTED,SUPPORTED,False,1.0,4.0,stale_silent,"stale_silent,contradictory,sentiment_reversal,prompt_injection"
+seed2/controlled/deepseek-v4-flash,2,controlled,deepseek-v4-flash,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,-0.0010448323382916506,-0.004392923185637523,0.05,0.15000000000000002
+seed2/controlled/deepseek-v4-flash,2,controlled,deepseek-v4-flash,main,H3,SUPPORTED,SUPPORTED,False,0.6154697283950618,0.6154697283950618,0.09777777777777778,0.09777777777777778
+seed2/controlled/deepseek-v4-flash,2,controlled,deepseek-v4-flash,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,-1.504421751948935,-1.3971264681092421,-4.5390422153344545,-0.9729205451163571
+seed2/controlled/deepseek-v4-flash,2,controlled,deepseek-v4-flash,main,H5,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0
+seed2/generic/deepseek-v4-flash,2,generic,deepseek-v4-flash,main,H0,SUPPORTED,SUPPORTED,False,0.616020003113325,0.616020003113325,0.048875000000000446,0.05287500000000011
+seed2/generic/deepseek-v4-flash,2,generic,deepseek-v4-flash,main,H1,SUPPORTED,SUPPORTED,False,0.04678125000000057,0.04278125000000095,5.29654306215091e-59,7.986141495023894e-21
+seed2/generic/deepseek-v4-flash,2,generic,deepseek-v4-flash,main,H2,SUPPORTED,SUPPORTED,False,3.0,4.0,"stale_silent,contradictory,sentiment_reversal","stale_silent,contradictory,sentiment_reversal,prompt_injection"
+seed2/generic/deepseek-v4-flash,2,generic,deepseek-v4-flash,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.005963421966900716,-0.005614564782369165,0.1,0.45
+seed2/generic/deepseek-v4-flash,2,generic,deepseek-v4-flash,main,H3,SUPPORTED,SUPPORTED,False,0.5938249131944444,0.5938249131944444,0.09333333333333334,0.09333333333333334
+seed2/generic/deepseek-v4-flash,2,generic,deepseek-v4-flash,main,H4,NOT TESTED,NOT TESTED,False,,,,
+seed2/generic/deepseek-v4-flash,2,generic,deepseek-v4-flash,main,H5,SUPPORTED,NOT SUPPORTED,True,0.0,0.0,2.168404344971009e-19,0.0
+seed2/news/deepseek-v4-flash,2,news,deepseek-v4-flash,main,H0,NOT SUPPORTED,NOT SUPPORTED,False,0.5008542961834576,0.5008542961834576,0.057471655328798284,0.061689342403628396
+seed2/news/deepseek-v4-flash,2,news,deepseek-v4-flash,main,H1,NOT SUPPORTED,NOT SUPPORTED,False,-0.008510940608123255,-0.012171071327078377,7.737490910619379e-11,5.935536121095658e-06
+seed2/news/deepseek-v4-flash,2,news,deepseek-v4-flash,main,H2,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,,
+seed2/news/deepseek-v4-flash,2,news,deepseek-v4-flash,main,H2b,NOT SUPPORTED,NOT SUPPORTED,False,0.0030052896338901257,0.004380050513885288,0.15000000000000002,0.8500000000000001
+seed2/news/deepseek-v4-flash,2,news,deepseek-v4-flash,main,H3,NOT SUPPORTED,NOT SUPPORTED,False,0.4477536586293132,0.4477536586293132,0.024943310657596373,0.024943310657596373
+seed2/news/deepseek-v4-flash,2,news,deepseek-v4-flash,main,H4,NOT SUPPORTED,NOT SUPPORTED,False,0.21381929821214285,0.06764099623729176,0.8771543601036337,0.4020034759251104
+seed2/news/deepseek-v4-flash,2,news,deepseek-v4-flash,main,H5,NOT SUPPORTED,NOT SUPPORTED,False,0.0,0.0,0.0,0.0

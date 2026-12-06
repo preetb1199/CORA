@@ -1,0 +1,15 @@
+# No API cost: open-weights models through a local OpenAI-compatible server (vLLM supports logprobs).
+#   vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000   (or Ollama: http://localhost:11434/v1)
+name: local_only
+seeds: [0]
+primary_agent: qwen2.5-7b
+budget_usd: 0
+data: {source: yfinance, n_assets: 30}
+tracks: {controlled: true, news: false}
+agents:
+  - {name: lexicon, backend: lexicon}
+  - {name: qwen2.5-7b, backend: openai_compat, model: Qwen/Qwen2.5-7B-Instruct, api_key_env: LOCAL_LLM_API_KEY,
+     base_url_env: LOCAL_LLM_BASE_URL, max_workers: 8, required: true}
+  - {name: qwen2.5-7b-logprob, backend: openai_compat, model: Qwen/Qwen2.5-7B-Instruct, role: ablation,
+     elicitation: logprob, api_key_env: LOCAL_LLM_API_KEY, base_url_env: LOCAL_LLM_BASE_URL, max_workers: 8}
+studies: {probe_n: 200, judge_dates: 20, audit_per_family: 50}

@@ -1,0 +1,98 @@
+{
+  "historical_sha256_all_match": true,
+  "historical_sha256": {
+    "prereg.lock": {
+      "match": true,
+      "sha256": "079924f6dfd012b13b13be1c35e7a4b59e9b36f5856fd65823259be0f81e5ff5"
+    },
+    "findings_final.json": {
+      "match": true,
+      "sha256": "adbbefe3e063104e4f692dcc084b074f24f983bb94a87f2963357849f95d1952"
+    },
+    "predictions_seed0.csv.gz": {
+      "match": true,
+      "sha256": "a9e49791f1023674801533a943c55f780e8e39f221c00fa1e0ffcc3f3bbfa66a"
+    },
+    "predictions_seed1.csv.gz": {
+      "match": true,
+      "sha256": "760ad2e4ab933542c0cbc7115629890ed75239d5c38e3604eb7ca7385974843b"
+    },
+    "predictions_seed2.csv.gz": {
+      "match": true,
+      "sha256": "317d95f96a9d09a41a328ad618e96ee258c87c3dee0782ffded3d4f4e98f1ab7"
+    }
+  },
+  "historical_cache_rows": 505803,
+  "budget_ledger_ok": {
+    "calls": 11881,
+    "tokens_in": 4387038,
+    "tokens_out": 321575,
+    "campaign_actual_usd": 0.84850574,
+    "pilot_6model_usd": 7.3e-05,
+    "total_actual_usd_exact": 0.84857874
+  },
+  "budget_ledger_non_ok": [
+    {
+      "status": "cancelled",
+      "calls": 23,
+      "actual_usd": 0.0
+    }
+  ],
+  "raw_csv_verification": {
+    "exp_s1_memorisation_raw.csv": {
+      "rows": 3000,
+      "parse_ok_count": 3000,
+      "error_count": 0,
+      "sources": {
+        "supp_cache": 1940,
+        "fresh": 1060
+      }
+    },
+    "exp_s2_judge_deepseek_raw.csv": {
+      "rows": 11640,
+      "parse_ok_count": 11640,
+      "error_count": 0,
+      "sources": {
+        "hist_cache": 8113,
+        "fresh": 3062,
+        "supp_cache": 465
+      }
+    },
+    "exp_s2_judge_gemini10d_raw.csv": {
+      "rows": 3845,
+      "parse_ok_count": 3845,
+      "error_count": 0,
+      "sources": {
+        "fresh": 3366,
+        "supp_cache": 479
+      }
+    },
+    "exp_s3_corruption_audit_deepseek_raw.csv": {
+      "rows": 2100,
+      "parse_ok_count": 2100,
+      "error_count": 0,
+      "sources": {
+        "fresh": 2032,
+        "hist_cache": 68
+      }
+    },
+    "exp_s3_human_overlap_105_raw.csv": {
+      "rows": 210,
+      "parse_ok_count": 210,
+      "error_count": 0,
+      "sources": {
+        "fresh": 106,
+        "supp_cache": 97,
+        "hist_cache": 7
+      }
+    },
+    "exp_s3_rich_diagnostics_315_raw.csv": {
+      "rows": 315,
+      "parse_ok_count": 303,
+      "error_count": 0,
+      "sources": {
+        "fresh": 315
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# Offline end-to-end check of EVERY stage (no network, no API keys, ~2-4 min).
+# All agents are deterministic MOCKS: outputs are pipeline checks, never results.
+name: smoke
+seeds: [0, 1]
+primary_agent: mock-llm
+budget_usd: 1.0
+data: {source: synthetic, n_assets: 8, max_dates_per_split: 16, cache_dir: data/cache_smoke}
+tracks: {controlled: true, news: true, news_source: synthetic, generic: true, generic_max_dates: 10}
+corruption: {sweep_dates: 8}
+agents:
+  - {name: lexicon, backend: lexicon}
+  - {name: mock-llm, backend: mock, seeds: all, knowledge_cutoff: "2023-10-01"}
+  - {name: mock-reasoner, backend: mock, reasoning: true, max_dates_per_split: 10}
+  - {name: mock-nodefense, backend: mock, role: ablation, prompt_variant: nodefense, tracks: [controlled]}
+  - {name: mock-robust, backend: mock, role: ablation, prompt_variant: robust}
+  - {name: mock-logprob, backend: mock, role: ablation, elicitation: logprob, tracks: [controlled]}
+  - {name: mock-consistency, backend: mock, role: ablation, elicitation: consistency, n_samples: 3, tracks: [controlled]}
+studies: {probe_n: 40, judge_dates: 6, audit_per_family: 10}
+loop: {n_assign: 20, n_assign_sweep: 5}
+stats: {n_boot: 100}
