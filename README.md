@@ -37,9 +37,9 @@ Deployed LLM decision systems rarely operate on clean, verified evidence. Real-w
 
 | Dimension | Audited Scope |
 |---|---|
-| **Historical Main-Stage LLM Evaluations** | **`588,458`** evaluations (`507,203` fresh HTTP API requests + `81,255` SQLite cache hits; `0` main-stage HTTP failures; `~\$47.15` billed spend) |
+| **Historical Main-Stage LLM Evaluations** | **`588,458`** evaluations (`507,203` fresh HTTP API requests + `81,255` SQLite cache hits; `0` main-stage HTTP failures; `~$47.15` billed spend) |
 | **Separate Local Baseline Evaluations** | **`259,380`** local non-LLM `lexicon` evaluations (`801,038` total prediction rows including `541,658` LLM rows) |
-| **Supplementary Cross-Family Studies** | **`11,887`** fresh API requests + `8,188` historical cache hits + `1,041` dedup hits (`0` failures; `\$0.85` spend; `~\$48.00` cumulative CORA spend) |
+| **Supplementary Cross-Family Studies** | **`11,887`** fresh API requests + `8,188` historical cache hits + `1,041` dedup hits (`0` failures; `$0.85` spend; `~$48.00` cumulative CORA spend) |
 | **Corruption Taxonomy (`7` Families)** | **`3` seen** (`numeric_noise`, `evidence_dropout`, `stale_visible`) &middot; **`4` held-out** (`stale_silent`, `contradictory`, `sentiment_reversal`, `prompt_injection`) |
 | **Experimental Tracks (`3`)** | `controlled` (equity panel + synthetic $\rho=0.35$ signal), `generic` (freight framing sharing the identical synthetic $\rho=0.35$ DGP—not independent real-world domain shift), `news` (anonymised FNSPID headlines negative control) |
 | **Reproducible Artifacts & Verification** | **`9`** deterministic scientific figures (PNG/SVG/PDF), **`39`** audited aggregate tables, **`65`** automated tests, **Python 3.10–3.12 CI** passing |
@@ -82,11 +82,11 @@ All nine figures are deterministically generated from permitted non-text aggrega
 
 ### Input-Corruption Detectors vs. Flash LLM Judges & Historical Leakage Callout
 ![Detector Transfer and Flash LLM Judges](docs/figures/fig06_detector_transfer_and_judges.png)
-*Matched-date held-out input-corruption detection AUROC with conservative delete-1-date jackknife $t_{M-1}$ 95% CIs (left) and per-family judge AUROC (right). Raw historical `news` `proposed_gbm` (`0.555` matched 30d / `0.561` full) was inflated by uncorrupted panel `ret_5d` logged in frozen Oct 2026 CSVs (uncontaminated `ablate_-momentum_agreement = 0.487`). Both tested flash judges fail at chance on `stale_silent` (`0.492–0.523`).* ([SVG](docs/figures/svg/fig06_detector_transfer_and_judges.svg) · [PDF](docs/figures/pdf/fig06_detector_transfer_and_judges.pdf))
+*Matched-date held-out input-corruption detection AUROC with conservative delete-1-date jackknife t<sub>M−1</sub> 95% CIs (left) and per-family judge AUROC (right). Raw historical `news` `proposed_gbm` (`0.555` matched 30d / `0.561` full) was inflated by uncorrupted panel `ret_5d` logged in frozen Oct 2026 CSVs (uncontaminated `ablate_-momentum_agreement = 0.487`). Both tested flash judges fail at chance on `stale_silent` (`0.492–0.523`).* ([SVG](docs/figures/svg/fig06_detector_transfer_and_judges.svg) · [PDF](docs/figures/pdf/fig06_detector_transfer_and_judges.pdf))
 
 ### Synthetic Downstream Decision Simulation & Prevalence Sweep
 ![Closed-Loop Decision Utility and Prevalence Sweep](docs/figures/fig07_closed_loop_utility_and_prevalence.png)
-*Supplementary per-draw Sharpe ratio (±1 SD across `200` assignments, `controlled/deepseek-v4-flash`) and `0%–50%` prevalence sweep. Formal preregistered `H4` tests mean annualized return `(gated − naive)` (`−0.0326 [−0.0599, −0.0119]`). **Synthetic $\rho=0.35$ simulation—relative policy comparisons only; not real-world trading performance.*** ([SVG](docs/figures/svg/fig07_closed_loop_utility_and_prevalence.svg) · [PDF](docs/figures/pdf/fig07_closed_loop_utility_and_prevalence.pdf))
+*Supplementary per-draw Sharpe ratio (±1 SD across `200` assignments, `controlled/deepseek-v4-flash`) and `0%–50%` prevalence sweep. Formal preregistered `H4` tests mean annualized return `(gated − naive)` (`−0.0326 [−0.0599, −0.0119]`). **Synthetic ρ = 0.35 simulation—relative policy comparisons only; not real-world trading performance.*** ([SVG](docs/figures/svg/fig07_closed_loop_utility_and_prevalence.svg) · [PDF](docs/figures/pdf/fig07_closed_loop_utility_and_prevalence.pdf))
 
 ### Reasoning Ablation (`EXP-S4`) & Indirect Prompt Injection (`H5`)
 ![Reasoning Mode Ablation and Prompt Injection H5](docs/figures/fig08_reasoning_and_prompt_injection.png)
@@ -117,7 +117,7 @@ All nine figures are deterministically generated from permitted non-text aggrega
 ## Technical Documentation
 
 - **[docs/CORA_RESEARCH_OVERVIEW.pdf](docs/CORA_RESEARCH_OVERVIEW.pdf)** ([Markdown](docs/CORA_RESEARCH_OVERVIEW.md)) — Concise one-page research overview for researchers, faculty, and technical interviewers.
-- **[docs/MATHEMATICS.md](docs/MATHEMATICS.md)** — Exact derivations, primary literature citations, and audited theorem boundaries (Gaussian-Bayes AUROC ceilings, exact Murphy `WBR`, Liang-Zeger CR1 sandwich Wald $F$-tests & negative ICC, jackknife $t_{M-1}$, split-conformal exchangeability & finite-$T$ ACI Theorem 1 bounds, exact water-filling optimization, period-aligned moving-block bootstrap).
+- **[docs/MATHEMATICS.md](docs/MATHEMATICS.md)** — Exact derivations, primary literature citations, and audited theorem boundaries (Gaussian-Bayes AUROC ceilings, exact Murphy `WBR`, Liang-Zeger CR1 sandwich Wald F-tests & negative ICC, jackknife t<sub>M−1</sub>, split-conformal exchangeability & finite-horizon (T) ACI Theorem 1 bounds, exact water-filling optimization, period-aligned moving-block bootstrap).
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — End-to-end data flow, module map, caching & `BudgetGuard` concurrency design, and reproduction modes.
 - **[DATASHEET.md](DATASHEET.md)** — Gebru et al. (2021) datasheet covering track composition, temporal hygiene, leakage audits, and redistribution boundaries.
 - **[docs/PREREGISTRATION.md](docs/PREREGISTRATION.md)** & **[CHANGELOG.md](CHANGELOG.md)** — Immutable historical preregistration paired with v1.0 methodological amendments.
