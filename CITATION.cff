@@ -6,13 +6,14 @@ version: 1.0.0
 date-released: 2026-12-05
 license: MIT
 repository-code: "https://github.com/preetb1199/CORA"
-url: "https://preetb1199.github.io/CORA/"
+url: "https://www.preet-baxi.com/CORA/"
 authors:
   - family-names: Baxi
     given-names: Preet
     affiliation: "University of Michigan"
 keywords:
   - large language models
+  - ai reliability
   - probabilistic calibration
   - uncertainty quantification
   - failure detection
@@ -21,9 +22,9 @@ keywords:
   - adaptive conformal inference
   - distribution shift
 abstract: >-
-  CORA v1.0 is a reproducible, strictly causal event-driven evaluation harness
+  CORA v1.0 is a reproducible, causal-by-design event-driven evaluation harness
   measuring how realistic input corruptions (numeric noise, evidence dropout,
   visible/silent staleness, contradictions, sentiment reversal, and indirect
   prompt injection) propagate through LLM probability-forecasting pipelines into
-  calibration, discrimination, label-free failure detection, and simulated
+  calibration, discrimination, input-corruption detection, and simulated
   closed-loop decision risk.

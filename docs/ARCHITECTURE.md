@@ -32,7 +32,7 @@ News (FNSPID CSV / synthetic) ──▶ replay_news() [AsOf: start <= t < ts]
 | `cora/config.py` | Typed YAML configuration & strict schema validation (`configs/{smoke,rehearsal,minimal,full,final,local_only}.yaml`). |
 | `cora/utils.py` | Deterministic seeding (`seed_for`), canonical hashing, atomic file I/O. |
 | `cora/data/` | Price loading (`yfinance` or deterministic synthetic), FNSPID CSV loader, `filter_retrospective_future_dates()` (with Dec-to-Jan rollover handling), and 30-asset universe definition. |
-| `cora/pipeline.py` | Strictly causal priority-queue event loop (`DecisionTick` priority `0` < `NewsEvent` priority `1`; `AsOfNewsStore` enforces `start <= t < ts`). |
+| `cora/pipeline.py` | Causal-by-design priority-queue event loop (`DecisionTick` priority `0` < `NewsEvent` priority `1`; `AsOfNewsStore` enforces `start <= t < ts`). |
 | `cora/evidence.py` | `ControlledBuilder`, `GenericBuilder`, `NewsBuilder`, and exact Bayes AUROC / point-biserial helpers. |
 | `cora/corruptions.py` | 7 parameterized corruption families (3 seen, 4 held-out) with continuous severity multipliers and deterministic effectiveness logging. |
 | `cora/agents/` | `ResponseCache` (thread-safe SQLite with per-key singleflight locking), backward `JSONDecoder.raw_decode` extraction, per-key `RateLimiter`, quota/auth circuit breakers (`402`/`429` balance exhaustion never coerces to numeric zeros), plus `lexicon`, `mock`, and `finbert` adapters. |

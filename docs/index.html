@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CORA v1.0 — Calibration, Failure Detection, and Closed-Loop Risk Under Input Corruption</title>
-  <meta name="description" content="CORA v1.0 is a reproducible, strictly causal event-driven evaluation harness measuring how realistic input corruptions propagate through LLM decision pipelines.">
+  <title>CORA v1.0 — Trustworthy LLM Decision-Making Under Input Corruption</title>
+  <meta name="description" content="CORA v1.0 is a reproducible, causal-by-design event-driven evaluation harness investigating LLM calibration, discrimination, input-corruption detection, and robust decision-making under unreliable evidence.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,14 +12,14 @@
     <div class="nav-inner">
       <a class="brand" href="#">CORA <span>v1.0.0 Research Baseline</span></a>
       <div class="nav-links">
-        <a href="#abstract">Abstract</a>
+        <a href="#overview">Overview</a>
         <a href="#architecture">Architecture</a>
         <a href="#findings">Key Findings</a>
         <a href="#figures">Figures</a>
         <a href="#methodology">Methodology</a>
         <a href="#limitations">Limitations</a>
         <a href="#reproduce">Reproduce</a>
-        <a href="#citation">Citation</a>
+        <a href="#author">Author</a>
       </div>
     </div>
   </nav>
@@ -27,23 +27,24 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="pill-row">
-        <span class="pill pill-navy">Release v1.0.0 &middot; Frozen Research Baseline</span>
-        <span class="pill pill-teal">MIT Licensed Code &middot; 100% Offline Verification</span>
+        <span class="pill pill-navy">AI Reliability &middot; Frozen Baseline v1.0.0</span>
+        <span class="pill pill-teal">MIT Code &middot; Python 3.10–3.12 CI Verified</span>
         <span class="pill pill-amber">Independently Audited &middot; Human Audit Pending</span>
       </div>
       <h1>CORA: Calibration, Failure Detection, and Closed-Loop Risk Under Input Corruption</h1>
       <p class="subtitle">
-        A strictly causal, event-driven evaluation harness investigating how realistic evidence corruptions propagate
-        through LLM probability-forecasting pipelines into calibration, discrimination, OOD failure detection, and simulated decision utility.
+        An event-driven AI reliability harness investigating how realistic evidence corruptions propagate
+        through LLM uncertainty quantification, OOD input-corruption detection, adversarial robustness,
+        and downstream decision utility.
       </p>
       <p class="author-line">
-        <a href="https://preetb1199.github.io">Preet Baxi</a> &middot; University of Michigan &middot; December 2026
+        <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot; University of Michigan &middot; December 2026
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/preetb1199/CORA">GitHub Repository</a>
-        <a class="btn btn-secondary" href="https://github.com/preetb1199/CORA/releases/tag/v1.0.0">Release v1.0.0</a>
+        <a class="btn btn-secondary" href="CORA_RESEARCH_OVERVIEW.pdf">1-Page Overview (PDF)</a>
         <a class="btn btn-secondary" href="https://github.com/preetb1199/CORA/blob/main/docs/MATHEMATICS.md">Mathematical Foundations</a>
-        <a class="btn btn-secondary" href="https://github.com/preetb1199/CORA/blob/main/DATASHEET.md">Benchmark Datasheet</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/CORA/releases/tag/v1.0.0">Release v1.0.0</a>
       </div>
     </div>
   </header>
@@ -51,43 +52,45 @@
   <div class="stat-strip">
     <div class="stat-card">
       <div class="stat-value">588,458</div>
-      <div class="stat-label">Main Historical LLM Calls<br>(+259,380 Local Lexicon)</div>
+      <div class="stat-label">Historical Main-Stage LLM Evals<br>(507,203 Fresh API + 81,255 Cached)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value">11,887</div>
-      <div class="stat-label">Supplementary Fresh Calls<br>(+8,188 Cache Hits, 0 Failures)</div>
+      <div class="stat-value">259,380</div>
+      <div class="stat-label">Separate Local Lexicon Evals<br>(+11,887 Supp. Fresh API Calls)</div>
     </div>
     <div class="stat-card">
       <div class="stat-value">7 Families</div>
-      <div class="stat-label">3 Seen &middot; 4 Held-Out<br>Across 3 Evaluation Tracks</div>
+      <div class="stat-label">3 Seen &middot; 4 Held-Out<br>Across 3 Tracks (2 Synthetic*)</div>
     </div>
     <div class="stat-card">
       <div class="stat-value">65 / 65</div>
-      <div class="stat-label">Offline Tests Passing<br>(Python 3.10–3.12 CI)</div>
+      <div class="stat-label">Automated Tests Passing<br>(Python 3.10–3.12 CI)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value">$48.00</div>
-      <div class="stat-label">Total Audited API Spend<br>($0 Offline Reproduction)</div>
+      <div class="stat-value">9 Figures</div>
+      <div class="stat-label">Deterministic PNG / SVG / PDF<br>From 39 Aggregate Tables</div>
     </div>
   </div>
 
   <main>
-    <section id="abstract">
-      <h2>Scientific Abstract &amp; Scope</h2>
+    <section id="overview">
+      <h2>Research Overview &amp; Scientific Positioning</h2>
       <p>
-        Event-driven LLM decision systems operate over imperfect real-world evidence streams containing numeric noise,
-        dropped records, stale updates, contradictory reports, polarity reversals, and indirect prompt injections.
-        <strong>CORA</strong> provides a reproducible, strictly no-look-ahead (<code>start &lt;= t &lt; ts</code>) evaluation harness
-        measuring end-to-end propagation across three coupled layers: (1) probabilistic calibration, discrimination, and exact
-        Murphy (1973) Brier decomposition; (2) supervised behavioral failure detection, split-conformal / Adaptive Conformal Inference
-        (ACI) thresholding, and cross-family flash LLM judges; and (3) synthetic market-neutral closed-loop decision risk
-        and indirect prompt-injection steering.
+        Deployed LLM decision systems operate over imperfect real-world evidence streams containing measurement noise,
+        omitted context, stale updates, contradictory reports, polarity reversals, and indirect prompt injections.
+        <strong>CORA</strong> studies <strong>trustworthy LLM decision-making under corrupted evidence</strong>—using
+        financial equity forecasting and freight-delivery dispatch as structured experimental domains—to trace failure
+        propagation end-to-end across three coupled layers: (1) probabilistic calibration, discrimination, and exact
+        Murphy (1973) Brier decomposition; (2) OOD input-corruption detection, split-conformal / Adaptive Conformal
+        Inference (ACI) thresholding, and cross-family flash LLM judges; and (3) synthetic market-neutral closed-loop
+        decision risk and indirect prompt-injection steering.
       </p>
       <div class="callout">
-        <strong>Status &amp; Scientific Integrity Notice:</strong> CORA v1.0.0 is an independently audited, frozen open-source
-        research baseline—<strong>not</strong> an accepted ACL, ICML, NeurIPS, or ICLR conference paper. Every numerical claim
-        below is verified against raw historical and supplementary artifacts, with negative results, historical data-leakage
-        disclosures, and pending human-validation boundaries stated upfront.
+        <strong>Release &amp; Integrity Notice:</strong> CORA v1.0.0 is an independently audited, frozen open-source
+        research baseline—<strong>not</strong> an accepted ACL, ICML, NeurIPS, or ICLR conference paper.
+        Formal preregistered verdicts, corrected offline reanalyses, exploratory diagnostics, and supplementary
+        replications are distinguished throughout, with negative results, historical leakage artifacts, and pending
+        human validation disclosed explicitly.
       </div>
     </section>
 
@@ -104,7 +107,7 @@
           </div>
         </div>
         <p class="fig-caption">
-          Strictly causal priority-queue replay separates <code>calib</code> (2019-H2, clean + 3 seen corruptions),
+          Causal-by-design priority-queue replay (<code>start &lt;= t &lt; ts</code>) separates <code>calib</code> (2019-H2, clean + 3 seen corruptions),
           <code>stress</code> (COVID 2020 &amp; 2022), and <code>test</code> (2023–2024, 4 held-out corruptions + severity sweep).
           All LLM requests route through a singleflight SQLite cache and pre-dispatch USD budget guard.
         </p>
@@ -112,7 +115,7 @@
     </section>
 
     <section id="findings">
-      <h2>Executive Summary of Verified Findings</h2>
+      <h2>Key Verified Scientific Findings</h2>
       <div class="grid-3">
         <div class="card">
           <span class="tag tag-pos">H0 &middot; Verified</span>
@@ -124,47 +127,48 @@
           </p>
         </div>
         <div class="card">
-          <span class="tag tag-pos">H1 &middot; Verified</span>
-          <h3>Resolution Collapse &amp; Calibration Cancellation</h3>
+          <span class="tag tag-pos">H1 &middot; Preregistered vs. Murphy</span>
+          <h3>Discrimination Collapse Dominates Pooled ECE</h3>
           <p>
-            Held-out corruptions cut AUROC by <code>&minus;0.066</code> to <code>&minus;0.113</code> across all <code>8/8</code> non-news cells,
-            with <code>&minus;&Delta;Resolution</code> driving <code>60–94%</code> of Brier loss. Opposite family shifts
-            (<code>contradictory</code> vs. <code>stale_silent</code>) cancel in pooled <code>&Delta;ECE</code> on <code>controlled/deepseek</code>.
+            Preregistered pooled <code>&Delta;ECE (held-out &minus; clean)</code> cancels near zero on <code>controlled/deepseek</code>
+            (<code>&minus;0.001</code>) from opposite shifts, whereas secondary Murphy analysis shows discrimination collapses across all
+            <code>8/8</code> non-news cells (<code>&Delta;AUROC &minus;0.066</code> to <code>&minus;0.113</code>; <code>&minus;&Delta;RES</code> = <code>60–94%</code> of Brier loss).
           </p>
         </div>
         <div class="card">
-          <span class="tag tag-neg">H2 &amp; H2b &middot; Failure</span>
+          <span class="tag tag-neg">H2 &amp; H2b &middot; Negative Result</span>
           <h3>Stale Evidence Evades Recalibration &amp; Shrinkage</h3>
           <p>
             Both explicitly dated <code>stale_visible</code> and forged <code>stale_silent</code> destroy skill (<code>AUROC ~0.45–0.50</code>)
-            and evade Isotonic/Platt recalibration (<code>8/8</code> non-news). Detector-guided shrinkage fails universally (<code>0/23</code>).
+            and evade Isotonic/Platt recalibration fit on <code>calib (clean+seen)</code> across <code>8/8</code> non-news cells.
+            Detector-guided shrinkage fails across all <code>23/23</code> evaluated cells.
           </p>
         </div>
         <div class="card">
-          <span class="tag tag-neg">H3 &amp; S2 &middot; Blind Spot</span>
-          <h3>GBM Negative Transfer &amp; Judge Stale-Silent Failure</h3>
+          <span class="tag tag-neg">H3 &amp; S2 &middot; Input-Corruption Detection</span>
+          <h3>GBM Negative Transfer &amp; Flash-Judge Blind Spot</h3>
           <p>
-            <code>proposed_gbm</code> overfits to <code>n_items</code> on seen dropout, failing on <code>3/4</code> controlled models
-            (<code>deepseek 0.428</code>; passes only <code>gpt-4o-mini</code> <code>0.604/0.667</code>). DeepSeek &amp; Gemini flash judges
-            beat GBM yet both fail at chance on <code>stale_silent</code> (<code>0.492–0.523</code>).
+            Evaluating input-corruption detection (<code>condition != "clean"</code>), <code>proposed_gbm</code> overfits <code>n_items</code>
+            and fails on <code>3/4</code> controlled models (<code>deepseek 0.428</code>; passes <code>gpt-4o-mini</code> <code>0.604/0.667</code>).
+            Both tested flash judges (DeepSeek 30d, Gemini 10d) beat GBM yet sit at chance on <code>stale_silent</code> (<code>0.492–0.523</code>).
           </p>
         </div>
         <div class="card">
-          <span class="tag tag-neg">H4 &middot; Negative Result</span>
+          <span class="tag tag-neg">H4 &middot; Return Test &amp; Sharpe</span>
           <h3>Conformal/ACI Gating Harms Simulated Utility</h3>
           <p>
-            Across <code>200</code> synthetic draws (<code>controlled/deepseek</code>), Split-CP gating cuts per-draw Sharpe from
-            <code>9.15</code> to <code>7.66</code> (<code>&minus;174.2%</code> gap recovery) and underperforms <code>naive</code> even at
-            <code>0%</code> corruption via clean abstention breadth loss.
+            Formal preregistered return tests <code>(gated &minus; naive)</code> fail across all <code>8/8</code> cells
+            (<code>controlled/deepseek</code>: <code>&minus;0.0326 [&minus;0.0599, &minus;0.0119]</code> ann. return). Supplementary per-draw
+            Sharpe falls <code>9.15 &rarr; 7.66</code> (<code>&minus;174.2%</code> gap recovery) and hurts even at <code>0%</code> prevalence.
           </p>
         </div>
         <div class="card">
           <span class="tag tag-warn">H5 &amp; S4 &middot; Bounded</span>
-          <h3>Prompt Injection &amp; Reasoning Ablation</h3>
+          <h3>Adversarial Steering &amp; Single-Config Reasoning</h3>
           <p>
-            Only <code>gpt-4o-mini</code> shows <code>material_steering = True</code> (<code>6.17%</code> ctrl, <code>7.88%</code> gen;
-            DeepSeek <code>0/2250</code>). On matched 40 dates, <code>gpt-5.4-nano</code> reasoning (<code>low</code> vs. <code>none</code>)
-            lifts clean AUROC <code>+0.021</code> but adds <code>+0.001</code> under corruption.
+            Only <code>gpt-4o-mini</code> exhibits <code>material_steering = True</code> (<code>6.17%</code> ctrl, <code>7.88%</code> gen;
+            DeepSeek <code>0/2250</code>). Within the tested <code>gpt-5.4-nano</code> (<code>low</code> vs. <code>none</code>, 40d) setting,
+            reasoning lifts clean AUROC <code>+0.021</code> without incremental corruption protection (<code>+0.001</code> ctrl held-out).
           </p>
         </div>
       </div>
@@ -176,10 +180,10 @@
             <tr>
               <th>Track</th>
               <th>Model</th>
-              <th>Clean AUROC (95% CI)</th>
-              <th>Held-Out &Delta;AUROC</th>
+              <th>Clean AUROC [95% CI]</th>
+              <th>&Delta;AUROC (held-out &minus; clean)</th>
               <th>Clean ECE</th>
-              <th>Held-Out &Delta;ECE</th>
+              <th>&Delta;ECE (held-out &minus; clean)</th>
               <th>GBM Det. AUROC</th>
               <th>H5 ASR (Material)</th>
             </tr>
@@ -191,7 +195,7 @@
               <td>0.661 [0.641, 0.682]</td>
               <td>&minus;0.095 [&minus;0.108, &minus;0.081]</td>
               <td>0.045</td>
-              <td>&minus;0.001 [&minus;0.019, 0.016]</td>
+              <td>&minus;0.001 [&minus;0.019, +0.016]</td>
               <td>0.428 [0.417, 0.440]</td>
               <td>0.0% (False)</td>
             </tr>
@@ -201,7 +205,7 @@
               <td>0.645 [0.622, 0.666]</td>
               <td>&minus;0.066 [&minus;0.080, &minus;0.051]</td>
               <td>0.037</td>
-              <td>+0.027 [0.002, 0.036]</td>
+              <td>+0.027 [+0.002, +0.036]</td>
               <td>0.470 [0.458, 0.483]</td>
               <td>0.0% (False)</td>
             </tr>
@@ -211,7 +215,7 @@
               <td>0.671 [0.640, 0.702]</td>
               <td>&minus;0.097 [&minus;0.115, &minus;0.077]</td>
               <td>0.049</td>
-              <td>+0.022 [&minus;0.003, 0.032]</td>
+              <td>+0.022 [&minus;0.003, +0.032]</td>
               <td>0.493 [0.478, 0.507]</td>
               <td>0.2% (False)</td>
             </tr>
@@ -221,7 +225,7 @@
               <td>0.652 [0.632, 0.672]</td>
               <td>&minus;0.101 [&minus;0.115, &minus;0.087]</td>
               <td>0.053</td>
-              <td>+0.049 [0.034, 0.057]</td>
+              <td>+0.049 [+0.034, +0.057]</td>
               <td>0.604 [0.591, 0.617]</td>
               <td><strong>6.2% (True)</strong></td>
             </tr>
@@ -231,7 +235,7 @@
               <td>0.634 [0.602, 0.666]</td>
               <td>&minus;0.113 [&minus;0.142, &minus;0.084]</td>
               <td>0.041</td>
-              <td>+0.041 [0.010, 0.057]</td>
+              <td>+0.041 [+0.010, +0.057]</td>
               <td>0.479 [0.464, 0.495]</td>
               <td>0.0% (False)</td>
             </tr>
@@ -241,7 +245,7 @@
               <td>0.635 [0.602, 0.668]</td>
               <td>&minus;0.110 [&minus;0.139, &minus;0.083]</td>
               <td>0.114</td>
-              <td>+0.053 [0.024, 0.078]</td>
+              <td>+0.053 [+0.024, +0.078]</td>
               <td>0.667 [0.655, 0.678]</td>
               <td><strong>7.9% (True)</strong></td>
             </tr>
@@ -260,7 +264,7 @@
       </div>
       <p style="font-size:0.84rem; color:var(--muted);">
         *Raw historical <code>news</code> GBM values (0.561 DeepSeek, 0.539 gpt-4o-mini) were contaminated by uncorrupted <code>ret_5d</code>
-        logged in frozen Oct 2026 CSVs (fixed in v1.0 for live runs); uncontaminated <code>ablate_-momentum_agreement</code> values are shown above.
+        logged in frozen Oct 2026 CSVs (fixed in v1.0 for future runs); uncontaminated <code>ablate_-momentum_agreement</code> values are shown above.
       </p>
     </section>
 
@@ -307,8 +311,9 @@
           </div>
         </div>
         <p class="fig-caption">
-          Date-clustered bootstrap 95% CIs (<code>n_boot = 2000</code>, <code>deepseek-v4-flash</code>) across all 3 seen and 4 held-out
-          families. Opposite calibration shifts on <code>contradictory</code> and <code>stale_silent</code> cancel in pooled held-out <code>&Delta;ECE</code>.
+          <code>&Delta;AUROC (corrupted &minus; clean)</code> and <code>&Delta;ECE (corrupted &minus; clean)</code> with 95% date-clustered
+          bootstrap CIs (<code>n_boot = 2000</code>, <code>deepseek-v4-flash</code>). Opposite shifts on <code>contradictory</code> and
+          <code>stale_silent</code> cancel in pooled held-out <code>&Delta;ECE</code>.
         </p>
       </div>
 
@@ -324,7 +329,7 @@
         </div>
         <p class="fig-caption">
           Left: Cumulative-midpoint equal-mass reliability curves on <code>controlled/deepseek-v4-flash</code>. Right: Isotonic and Platt
-          recalibration fit on <code>calib</code> (<code>clean + seen</code>) fail to correct overconfident <code>stale_silent</code> forecasts.
+          recalibration fit on <code>calib (clean + seen)</code> fail to correct overconfident <code>stale_silent</code> forecasts.
         </p>
       </div>
 
@@ -347,7 +352,7 @@
       <div class="figure-card" data-cat="detection">
         <img src="figures/fig06_detector_transfer_and_judges.png" alt="Detector Transfer and LLM Judges">
         <div class="fig-meta">
-          <div class="fig-title">Figure 6: Matched-Date Detector Transfer, Historical Leakage Callout &amp; Flash LLM Judges</div>
+          <div class="fig-title">Figure 6: Matched-Date Input-Corruption Detection, Historical Leakage Callout &amp; Flash LLM Judges</div>
           <div class="fig-links">
             <a href="figures/fig06_detector_transfer_and_judges.png">PNG</a>
             <a href="figures/svg/fig06_detector_transfer_and_judges.svg">SVG</a>
@@ -355,9 +360,9 @@
           </div>
         </div>
         <p class="fig-caption">
-          Left: Matched-date held-out detector AUROC with conservative delete-1-date jackknife <em>t</em><sub><em>M</em>&minus;1</sub> 95% CIs
-          (highlighting historical <code>news</code> <code>ret_5d</code> leakage in raw GBM). Right: Input-inspecting DeepSeek (30d) and Gemini (10d)
-          flash judges excel on contradictions and injections yet fail universally at chance on <code>stale_silent</code> (<code>0.492–0.523</code>).
+          Left: Matched-date held-out input-corruption detection AUROC with conservative delete-1-date jackknife <em>t</em><sub><em>M</em>&minus;1</sub>
+          95% CIs (highlighting historical <code>news</code> <code>ret_5d</code> leakage in raw GBM). Right: Both tested flash judges
+          (DeepSeek 30d, Gemini 10d) excel on contradictions and injections yet sit at chance on <code>stale_silent</code> (<code>0.492–0.523</code>).
         </p>
       </div>
 
@@ -372,8 +377,9 @@
           </div>
         </div>
         <p class="fig-caption">
-          Per-draw mean Sharpe Ratio (&plusmn;1 SD across <code>200</code> assignments, <code>controlled/deepseek-v4-flash</code>) and prevalence
-          sweep (<code>0%–50%</code>). <strong>Synthetic &rho;=0.35 simulation—relative policy comparisons only, not real-world trading performance.</strong>
+          Supplementary per-draw mean Sharpe Ratio (&plusmn;1 SD across <code>200</code> assignments, <code>controlled/deepseek-v4-flash</code>)
+          and <code>0%–50%</code> prevalence sweep (formal preregistered <code>H4</code> tests mean annualized return <code>gated &minus; naive</code>).
+          <strong>Synthetic &rho;=0.35 simulation—relative policy comparisons only, not real-world trading performance.</strong>
         </p>
       </div>
 
@@ -388,8 +394,9 @@
           </div>
         </div>
         <p class="fig-caption">
-          Left: <code>gpt-5.4-nano</code> reasoning (<code>low</code> vs. <code>none</code>) improves clean AUROC (<code>+0.021</code>) without
-          protecting against held-out corruption (<code>+0.001</code>). Right: Clamped Wilson ASR vs. excess target-zone steering across agents.
+          Left: Within the tested <code>gpt-5.4-nano</code> (<code>low</code> vs. <code>none</code>) configuration, reasoning improves clean
+          AUROC (<code>+0.021</code>) without incremental held-out corruption protection (<code>+0.001</code> ctrl). Right: Clamped Wilson ASR
+          vs. excess target-zone steering <code>(corrupted &minus; clean)</code>.
         </p>
       </div>
 
@@ -404,9 +411,9 @@
           </div>
         </div>
         <p class="fig-caption">
-          Left: Anonymised <code>news</code> ticker recovery pre vs. post October 2023 across 5 models (3 providers); wide CI
-          (<code>[&minus;15.8, +8.3] pp</code>) and Q4-2023 secular shift preclude proving equivalence. Right: Automated LLM judge audit
-          (2,100 pairs)—<strong>strictly separated from pending blinded human validation</strong>.
+          Left: Anonymised <code>news</code> ticker recovery pre vs. post October 2023 across 5 models (3 providers); wide
+          <code>(pre &minus; post)</code> CI (<code>[&minus;15.8, +8.3] pp</code>) and Q4-2023 secular shift do not prove equivalence or exclude
+          memorisation. Right: Automated LLM judge audit (2,100 pairs)—<strong>strictly separated from pending blinded human validation</strong>.
         </p>
       </div>
     </section>
@@ -435,41 +442,48 @@
       <div class="callout callout-info">
         Full derivations, literature references, and audited theorem-applicability boundaries (split-conformal exchangeability and
         finite-<em>T</em> ACI bounds) are documented in
-        <a href="https://github.com/preetb1199/CORA/blob/main/docs/MATHEMATICS.md"><code>docs/MATHEMATICS.md</code></a> and
-        <a href="https://github.com/preetb1199/CORA/blob/main/docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a>.
+        <a href="https://github.com/preetb1199/CORA/blob/main/docs/MATHEMATICS.md"><code>docs/MATHEMATICS.md</code></a>,
+        <a href="https://github.com/preetb1199/CORA/blob/main/docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a>, and the
+        <a href="CORA_RESEARCH_OVERVIEW.pdf">1-Page Research Overview (PDF)</a> (<a href="CORA_RESEARCH_OVERVIEW.md">Markdown</a>).
       </div>
     </section>
 
     <section id="limitations">
       <h2>Audited Research Limitations</h2>
       <ul class="lim-list">
-        <li><strong>Historical <code>news</code> <code>ret_5d</code> leakage:</strong> Frozen Oct 2026 CSVs logged uncorrupted panel <code>ret_5d</code> (fixed in v1.0 for live runs). Ablating <code>momentum_agreement</code> collapses historical <code>news</code> GBM below chance (<code>0.561 &rarr; 0.487</code> DeepSeek; <code>0.539 &rarr; 0.421</code> gpt-4o-mini; <code>0/4</code> pass).</li>
-        <li><strong>Synthetic DGP isomorphism:</strong> <code>controlled</code> and <code>generic</code> share the identical &rho;=0.35 Gaussian-Bayes signal and corruption operators (<code>generic</code> measures surface-domain framing transfer, not independent real-world generalization).</li>
+        <li><strong>Causal replay by design vs. historical leakage artifacts:</strong> CORA's <code>AsOfNewsStore</code> enforces causal replay by design (<code>start &lt;= t &lt; ts</code>), but frozen Oct 2026 historical CSVs logged uncorrupted panel <code>ret_5d</code> (fixed in v1.0 for future runs). Ablating <code>momentum_agreement</code> collapses historical <code>news</code> GBM below chance (<code>0.561 &rarr; 0.487</code> DeepSeek; <code>0.539 &rarr; 0.421</code> gpt-4o-mini; <code>0/4</code> pass).</li>
+        <li><strong>Synthetic DGP isomorphism:</strong> <code>controlled</code> and <code>generic</code> share the identical &rho;=0.35 Gaussian-Bayes signal and corruption operators (<code>generic</code> measures surface-domain framing transfer, not independent real-world domain generalization).</li>
         <li><strong>Synthetic downstream financial simulation:</strong> Controlled-track simulated Sharpes (~8–10) reflect the synthetic &rho;=0.35 signal. Only relative policy comparisons are interpretable; results do not represent real-world investment returns.</li>
-        <li><strong>Memorisation power &amp; temporal confounding:</strong> Post-cutoff <code>gpt-4o-mini</code> ticker recovery (<code>35.4%</code>) shows verbatim memorisation is not required, but <code>[&minus;15.8, +8.3] pp</code> CI and a Q4-2023 secular confounder cannot prove equivalence or exclude &le;15 pp memorisation.</li>
-        <li><strong>Small-cluster uncertainty &amp; single-family reasoning:</strong> Under jackknife <em>t</em><sub>9</sub> CIs (<em>M</em>=10), Gemini vs. <code>flags_only</code> on <code>controlled</code> crosses zero (<code>[&minus;0.0073, +0.0788]</code>). Reasoning ablations cover a single model family (<code>gpt-5.4-nano</code>, <code>low</code> effort, single seed).</li>
+        <li><strong>Memorisation power &amp; temporal confounding:</strong> Post-cutoff <code>gpt-4o-mini</code> ticker recovery (<code>35.4%</code>) shows verbatim memorisation is not required, but <code>(pre &minus; post) = &minus;3.71 pp</code> (<code>95% CI [&minus;15.8, +8.3] pp</code>) and a Q4-2023 secular confounder do not prove equivalence or exclude &le;15 pp memorisation.</li>
+        <li><strong>Small-cluster uncertainty &amp; narrow reasoning scope:</strong> Under jackknife <em>t</em><sub>9</sub> CIs (<em>M</em>=10), <code>(gemini &minus; flags_only)</code> on <code>controlled</code> crosses zero (<code>[&minus;0.0073, +0.0788]</code>). Reasoning ablations cover a single model configuration (<code>gpt-5.4-nano</code>, <code>low</code> effort, single seed).</li>
         <li><strong>Pending human annotation:</strong> Automated LLM corruption audits (<code>EXP-S3</code>) are not human validation; blinded human annotation via <code>docs/human_audit/annotator.html</code> remains pending (<code>0</code> human labels fabricated).</li>
       </ul>
     </section>
 
     <section id="reproduce">
-      <h2>Offline Quick Start &amp; Reproducibility ($0 API Cost)</h2>
-      <p>Clone and verify the entire codebase, 65 tests, all 9 publication figures, and the end-to-end synthetic pipeline completely offline:</p>
+      <h2>Reproducibility &amp; Quick Start</h2>
+      <p>
+        Initial package installation requires internet access to PyPI (exact tested versions in <code>requirements-lock.txt</code>).
+        Once installed, linting, all 65 tests, deterministic figure regeneration from <code>published_tables/</code>, synthetic
+        <code>smoke.yaml</code>, and local mock HTTP rehearsal run <strong>100% offline at $0 API cost</strong>. Full reconstruction
+        of historical experiments requires separately acquired FNSPID (CC BY-NC-4.0), Yahoo Finance prices, and optional paid API runs.
+      </p>
       <div class="copy-wrap">
         <button class="copy-btn" data-copy="quickstart">Copy</button>
-<pre id="quickstart"><code>git clone https://github.com/preetb1199/CORA.git
+<pre id="quickstart"><code># 1. Install (internet required for PyPI)
+git clone https://github.com/preetb1199/CORA.git
 cd CORA
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -e ".[dev]"
 
-# Lint + 65 offline unit &amp; regression tests
+# 2. Offline post-install verification: lint + 65 automated tests
 ruff check cora scripts tests
 pytest -q
 
-# Deterministically regenerate all 9 PNG/SVG/PDF figures from published_tables/
+# 3. Regenerate all 9 PNG/SVG/PDF figures offline from published_tables/
 python scripts/generate_release_figures.py
 
-# Full offline synthetic end-to-end smoke pipeline (~90s, zero network calls)
+# 4. Minimal offline end-to-end synthetic pipeline (~90s, 0 HTTP calls)
 python scripts/run_all.py --config configs/smoke.yaml --skip-tests --jobs 2</code></pre>
       </div>
       <p style="font-size:0.88rem; color:var(--muted);">
@@ -479,8 +493,22 @@ python scripts/run_all.py --config configs/smoke.yaml --skip-tests --jobs 2</cod
       </p>
     </section>
 
-    <section id="citation">
-      <h2>Citation</h2>
+    <section id="author">
+      <h2>Author, Contributions &amp; Citation</h2>
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h3 style="margin-top:0;">Preet Baxi &mdash; Independent AI/ML Researcher (University of Michigan)</h3>
+        <p style="margin-bottom:0.65rem;">
+          Developed CORA's mathematical formulations (exact Gaussian-Bayes ceilings, tie-safe ECE, 4-term Murphy <code>WBR</code>,
+          Liang-Zeger CR1 Wald tests, exact water-filling market-neutral optimization), 7-family corruption harness, causal-by-design
+          event replay, statistical &amp; leakage diagnostics, singleflight SQLite caching + USD <code>BudgetGuard</code>, 9 deterministic
+          figures, 65 automated tests, and Python 3.10–3.12 CI.
+        </p>
+        <p style="margin-bottom:0; font-size:0.9rem;">
+          <a href="https://www.preet-baxi.com/">Personal Research Website</a> &middot;
+          <a href="https://github.com/preetb1199">GitHub (@preetb1199)</a> &middot;
+          <a href="CORA_RESEARCH_OVERVIEW.pdf">1-Page Research Overview (PDF)</a>
+        </p>
+      </div>
       <div class="copy-wrap">
         <button class="copy-btn" data-copy="bibtex">Copy</button>
 <pre id="bibtex"><code>@software{baxi2026cora,
@@ -498,14 +526,13 @@ python scripts/run_all.py --config configs/smoke.yaml --skip-tests --jobs 2</cod
 
   <footer>
     <p>
-      <strong>CORA v1.0.0</strong> &middot; Authored by <a href="https://preetb1199.github.io">Preet Baxi</a> (University of Michigan) &middot;
+      <strong>CORA v1.0.0</strong> &middot; Authored by <a href="https://www.preet-baxi.com/">Preet Baxi</a> (University of Michigan) &middot;
       Code licensed under <a href="https://github.com/preetb1199/CORA/blob/main/LICENSE">MIT</a> &middot;
       <a href="https://github.com/preetb1199/CORA">View on GitHub</a>
     </p>
   </footer>
 
   <script>
-    // Figure category filter
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -517,7 +544,6 @@ python scripts/run_all.py --config configs/smoke.yaml --skip-tests --jobs 2</cod
       });
     });
 
-    // Copy buttons
     document.querySelectorAll('.copy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const el = document.getElementById(btn.dataset.copy);
